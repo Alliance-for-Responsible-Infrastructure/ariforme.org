@@ -1,0 +1,109 @@
+/* ariforme.org: Alliance for Responsible Infrastructure. Same palette and type as stopthecmpline.com (Direction D). */
+:root{
+  --pine:#1E3D2F; --deep:#10231A; --green:#2F5B47; --mint:#9FD3B4;
+  --cream:#F6F2E7; --rust:#B7472A; --rustd:#8F3620; --line:#D8D0BC;
+  --ink:#1b2a22; --muted:#56655c;
+  --disp:'Archivo',system-ui,sans-serif; --body:'Source Sans 3',system-ui,sans-serif;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink);background:#fff}
+img{max-width:100%;height:auto}
+a{color:var(--green)}
+a:hover{color:var(--rust)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;color:var(--pine);margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;font-stretch:92%}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:750}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em}
+.kicker{font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;color:var(--rust);margin-bottom:.6em}
+
+/* preview banner (remove at launch) */
+.preview{background:var(--rust);color:#fff;text-align:center;font-size:.9rem;padding:6px 12px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo img{display:block;height:44px;width:auto}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-family:var(--disp);font-weight:600;font-size:.98rem;text-decoration:none;color:var(--pine)}
+.nav a[aria-current="page"]{color:var(--rust)}
+.btn{display:inline-block;font-family:var(--disp);font-weight:700;text-decoration:none;border-radius:999px;padding:.6em 1.3em;border:2px solid transparent;line-height:1.2}
+.btn-donate,.btn-primary{background:var(--rust);color:#fff !important}
+.btn-donate:hover,.btn-primary:hover{background:var(--rustd)}
+.btn-ghost{border-color:currentColor;color:inherit}
+.menu-toggle{display:none;background:none;border:2px solid var(--pine);border-radius:8px;font:700 .9rem var(--disp);color:var(--pine);padding:6px 10px}
+@media (max-width:860px){
+  .menu-toggle{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 24px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+}
+
+/* section pills */
+.pills{position:sticky;top:73px;z-index:10;background:var(--cream);border-bottom:1px solid var(--line)}
+.pills .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.pills a{flex:none;font-family:var(--disp);font-weight:600;font-size:.9rem;text-decoration:none;color:var(--pine);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.pills a:hover{border-color:var(--green)}
+
+/* hero */
+.hero{background:var(--pine);color:#fff;padding:88px 0 80px}
+.hero h1{color:#fff}
+.hero .sub{font-family:var(--disp);font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:600;color:var(--mint);margin-bottom:.8em}
+.hero p.lede{max-width:46em;font-size:1.1rem;color:#e8efe9}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.page-hero{background:var(--pine);color:#fff;padding:56px 0 44px}
+.page-hero h1{color:#fff;font-size:clamp(2rem,4vw,2.8rem)}
+.page-hero p{color:#e8efe9;max-width:46em;font-size:1.1rem;margin:0}
+
+/* sections */
+section.block{padding:64px 0;border-bottom:1px solid var(--line)}
+section.block.alt{background:var(--cream)}
+.narrow{max-width:46em}
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin-bottom:.4em}
+.card p:last-child{margin-bottom:0}
+.card .more{font-family:var(--disp);font-weight:700;text-decoration:none}
+.principle{border-left:4px solid var(--rust);background:#fff;padding:18px 20px;border-radius:0 12px 12px 0}
+.campaign{background:var(--deep);color:#fff;border-radius:18px;padding:36px;display:grid;gap:16px}
+.campaign h2,.campaign h3{color:#fff}
+.campaign .kicker{color:var(--mint)}
+.campaign p{color:#e8efe9;max-width:44em}
+.band{background:var(--green);color:#fff}
+.band h2{color:#fff}
+.band p{color:#e8efe9}
+
+/* sign-up */
+.signup{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.signup input{flex:1 1 260px;font:inherit;padding:.6em .9em;border:2px solid var(--line);border-radius:999px}
+.signup button{font:700 1rem var(--disp);border:0;border-radius:999px;padding:.65em 1.4em;background:var(--rust);color:#fff;cursor:pointer}
+.signup button:disabled{opacity:.6}
+.signup-msg{margin-top:8px;font-weight:600}
+
+/* resources */
+.res-intro{font-size:1rem;color:var(--muted)}
+.res-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.res-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.res-list a.title{font-family:var(--disp);font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--pine)}
+.res-list a.title:hover{color:var(--rust)}
+.res-list .meta{font-size:.9rem;color:var(--muted)}
+.res-list p{margin:.3em 0 0;font-size:1rem}
+.stance{font-size:.92rem;color:var(--muted);font-style:italic}
+.note{font-size:.95rem;color:var(--muted)}
+
+/* footer */
+.site-footer{background:var(--deep);color:#cfdcd3;padding:48px 0 28px;font-size:.95rem}
+.site-footer a{color:#fff}
+.site-footer .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.site-footer h3{color:#fff;font-size:1rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.3em 0}
+.site-footer .fine{border-top:1px solid #2c4436;margin-top:32px;padding-top:16px;font-size:.85rem;color:#9fb3a6}
+.site-footer .signup input{border-color:#2c4436}
+.grid-2x2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:720px){.grid-2x2{grid-template-columns:1fr}}

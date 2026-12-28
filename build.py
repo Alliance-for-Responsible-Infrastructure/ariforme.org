@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""Build ariforme.org: writes site/*.html from the page content below.
+
+Every page shares one header, footer and stylesheet. Edit the content here, run
+`python3 build.py`, check the pages in a browser, then commit and push (GitHub Pages
+serves the docs/ folder). Copy follows the ARI communications guide; run its copy
+check (section 9) on any change.
+
+PREVIEW = True adds a "preview" banner and keeps search engines out. Set it to False
+at launch, when ariforme.org is pointed here.
+"""
+from pathlib import Path
+
+PREVIEW = True
+OUT = Path(__file__).parent / "docs"
+
+GOFUNDME = "https://www.gofundme.com/f/fund-cmp-corridor-intervenors"
+CAMPAIGN = "https://stopthecmpline.com"
+EMAIL = "contact@ariforme.org"
+
+NAV = [("about.html", "About"), ("what-we-do.html", "What We Do"),
+       ("campaigns.html", "Campaigns"), ("resources.html", "Resources"),
+       ("contact.html", "Contact")]
+
+
+def signup(dark=False):
+    return f"""<form class="signup" novalidate>
+  <input type="email" name="email" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required>
+  <button type="submit">Stay in the loop</button>
+</form>
+<p class="signup-msg" hidden></p>"""
+
+
+def page(slug, title, body, desc, pills=None):
+    cur = ' aria-current="page"'
+    nav = "\n".join(
+        f'<a href="{h}"{cur if h == slug else ""}>{t}</a>' for h, t in NAV)
+    pill_html = ""
+    if pills:
+        links = "".join(f'<a href="#{a}">{t}</a>' for a, t in pills)
+        pill_html = f'<nav class="pills" aria-label="On this page"><div class="wrap">{links}</div></nav>'
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if PREVIEW else ""
+    banner = ('<div class="preview">Preview of the new ariforme.org: not launched yet. '
+              'Links are still being checked.</div>\n') if PREVIEW else ""
+    full_title = "Alliance for Responsible Infrastructure" if slug == "index.html" else f"{title} | Alliance for Responsible Infrastructure"
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{desc}">
+{robots}<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+{banner}<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/ari-logo.png" alt="ARI: Alliance for Responsible Infrastructure" width="287" height="44"></a>
+    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+{nav}
+<a class="btn btn-donate" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+{pill_html}
+<main>
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img src="assets/ari-logo-white.png" alt="Alliance for Responsible Infrastructure" width="260" height="40">
+        <p>Responsible infrastructure for Maine. We aren't against progress. We're for getting it right.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="what-we-do.html">What We Do</a></li>
+          <li><a href="campaigns.html">Campaigns</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p>Current campaign: <a href="{CAMPAIGN}">stopthecmpline.com</a></p>
+      </div>
+      <div>
+        <h3>Stay in the loop</h3>
+        {signup(dark=True)}
+      </div>
+    </div>
+    <p class="fine">&copy; <span id="year">2026</span> Alliance for Responsible Infrastructure &middot; Greater Portland, Maine</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
+"""
+    (OUT / slug).write_text(html, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- shared copy
+PRINCIPLES = [
+    ("Meet the real need",
+     "Maine needs reliable power, including for electrification. Projects should be sized to a need that has been independently checked, then designed to fit it."),
+    ("Do the least harm",
+     "Build along existing highway and rail corridors first. Bury lines where they must pass homes, schools and public spaces. Consider storage, demand management and other non-wires options before new lines."),
+    ("Protect what makes Maine, Maine",
+     "Infrastructure should fit the places and close-knit communities people live here for, not run over them."),
+    ("People deserve a real say",
+     "Communities should hear about a project before it is filed, not after, and have a meaningful part in decisions that shape their future."),
+]
+PROGRAMS = [
+    ("advocacy", "Advocacy",
+     "We work through the public process: before the Maine Public Utilities Commission, with town councils, and in Augusta."),
+    ("education", "Education",
+     "We help neighbors understand what's proposed and how to take part, with maps, plain-language guides and kitchen-table talks."),
+    ("thought-leadership", "Thought leadership",
+     "We write and brief on how Maine plans its grid, so the next project starts from the right question."),
+]
+
+# ---------------------------------------------------------------- home
+principles_cards = "\n".join(
+    f'<div class="principle"><h3>{t}</h3><p>{d}</p></div>' for t, d in PRINCIPLES)
+program_cards = "\n".join(
+    f'<div class="card"><h3>{t}</h3><p>{d}</p><a class="more" href="what-we-do.html#{a}">More on {t.lower()} &rarr;</a></div>'
+    for a, t, d in PROGRAMS)
+
+home = f"""
+<section class="hero">
+  <div class="wrap">
+    <h1>Responsible Infrastructure for Maine</h1>
+    <p class="sub">We aren't against progress. We're for getting it right.</p>
+    <p class="lede">The Alliance for Responsible Infrastructure stands for responsible, sustainable investment in the infrastructure Maine needs to grow, balanced with protecting the communities, landscapes and quality of life that make Maine, Maine.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#what-we-do">See what we do</a>
+      <a class="btn btn-ghost" href="donate.html">Donate</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="who-we-are">
+  <div class="wrap narrow">
+    <p class="kicker">Who we are</p>
+    <h2>Neighbors who want Maine to build well</h2>
+    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of Greater Portland neighbors. We support the investment Maine needs to grow, and we're working to make sure it's done responsibly.</p>
+    <p>ARI began when neighbors in Portland, Falmouth and Cumberland learned that CMP planned a new high-voltage line through their communities, most of them from neighbors going door to door rather than from CMP. We're building ARI to last beyond any one project, so the communities that live with Maine's infrastructure have a real voice in how it's planned.</p>
+    <p><a class="more" href="about.html">More about ARI &rarr;</a></p>
+  </div>
+</section>
+
+<section class="block alt" id="what-we-stand-for">
+  <div class="wrap">
+    <p class="kicker">What we stand for</p>
+    <h2>Four principles</h2>
+    <div class="grid grid-2x2">
+{principles_cards}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="what-we-do">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2>Advocacy, education and thought leadership</h2>
+    <div class="grid grid-3">
+{program_cards}
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="current-campaign">
+  <div class="wrap">
+    <div class="campaign">
+      <p class="kicker">Current campaign</p>
+      <h2>CMP's Greater Portland Transmission Upgrades</h2>
+      <p>CMP proposes a new 115 kV line whose route would do lasting damage to neighborhoods, the Falmouth school campus and conserved land. We're asking for an independent check on what Greater Portland really needs. If a need is established, we want the right solution worked out together, along existing highway and rail corridors rather than through neighborhoods.</p>
+      <p><a class="btn btn-primary" href="{CAMPAIGN}">Visit stopthecmpline.com &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="stay-informed">
+  <div class="wrap narrow">
+    <p class="kicker">Stay informed</p>
+    <h2>Get our updates</h2>
+    <p>Short updates when something happens, and what you can do about it.</p>
+    {signup()}
+  </div>
+</section>
+
+<section class="block band" id="support">
+  <div class="wrap narrow">
+    <h2>Support the work</h2>
+    <p>Neighbors put up the seed money and most of the volunteer hours. Your gift pays for the independent experts and counsel in our current campaign.</p>
+    <p><a class="btn btn-primary" href="donate.html">Donate</a> &nbsp; <a class="btn btn-ghost" href="contact.html#volunteer">Volunteer</a></p>
+  </div>
+</section>
+"""
+page("index.html", "Home", home,
+     "The Alliance for Responsible Infrastructure: responsible infrastructure for Maine. We aren't against progress. We're for getting it right.")
+
+# ---------------------------------------------------------------- about
+about = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>About ARI</h1>
+  <p>A volunteer coalition of Greater Portland neighbors working for infrastructure that fits Maine.</p>
+</div></section>
+
+<section class="block" id="mission">
+  <div class="wrap narrow">
+    <h2>What ARI is for</h2>
+    <p>ARI stands for responsible, sustainable investment in the infrastructure Maine needs to grow, balanced with protecting and preserving the communities, landscapes and quality of life that make Maine, Maine.</p>
+    <p>We are for building what Maine needs. We are for getting it right: the real need, independently checked, met in the way that does the least harm. We support electrification and sustainability, and we believe Maine can meet those goals responsibly.</p>
+    <p>Our first campaign, on CMP's proposed Greater Portland line, is a clear example of why that balance matters. It is not the whole story.</p>
+  </div>
+</section>
+
+<section class="block alt" id="principles">
+  <div class="wrap">
+    <h2>What we stand for</h2>
+    <div class="grid grid-2x2">
+{principles_cards}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how-we-work">
+  <div class="wrap narrow">
+    <h2>How we work</h2>
+    <p><strong>Facts from the public record.</strong> Every figure we publish comes from a public source, usually the utility's own filings, and we link to it.</p>
+    <p><strong>Through the public process.</strong> In the CMP case before the Maine Public Utilities Commission, the parties are the Landowner Intervenors, residents whose property and neighborhoods the line would affect. ARI coordinates their work. We also work with town councils and legislators, and we help residents file their own public comments.</p>
+    <p><strong>Volunteers first.</strong> ARI is run by neighbors who give their evenings and weekends. If you'd like to help, <a href="contact.html#volunteer">get in touch</a>.</p>
+  </div>
+</section>
+"""
+page("about.html", "About", about,
+     "About the Alliance for Responsible Infrastructure, a volunteer coalition of Greater Portland neighbors.",
+     pills=[("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-we-work", "How we work")])
+
+# ---------------------------------------------------------------- what we do
+wwd = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>What We Do</h1>
+  <p>Three kinds of work, all aimed at infrastructure that meets the real need and does the least harm.</p>
+</div></section>
+
+<section class="block" id="advocacy">
+  <div class="wrap narrow">
+    <p class="kicker">Advocacy</p>
+    <h2>Making the case where decisions are made</h2>
+    <p>We work through the public process: before the Maine Public Utilities Commission, with town councils, and in Augusta. In the CMP case, ARI coordinates the Landowner Intervenors, who are parties to the case.</p>
+    <p>Outside the case, we're asking lawmakers to put new high-voltage lines along highway and rail corridors first, and to set state setbacks for new lines near homes.</p>
+    <p><a class="more" href="campaigns.html">See our campaigns &rarr;</a></p>
+  </div>
+</section>
+
+<section class="block alt" id="education">
+  <div class="wrap narrow">
+    <p class="kicker">Education</p>
+    <h2>Helping neighbors understand and take part</h2>
+    <p>We help neighbors understand what's proposed and how to take part: maps and impact analysis built from public data, plain-language handouts, a guide to filing a public comment, and kitchen-table talks. Every figure we publish comes from the public record, with its source.</p>
+    <p><a class="more" href="resources.html#have-your-say">How to have your say &rarr;</a></p>
+  </div>
+</section>
+
+<section class="block" id="thought-leadership">
+  <div class="wrap narrow">
+    <p class="kicker">Thought leadership</p>
+    <h2>Better ways to plan Maine's grid</h2>
+    <p>We write and brief on how Maine plans its grid: independent review of need, fuller use of existing lines before building new ones, co-location along transportation corridors, and utility incentives that reward saving customers money. Op-eds in our series are written by members, in their own voices.</p>
+    <p><a class="more" href="resources.html#reform-voices">Others working on reform &rarr;</a></p>
+  </div>
+</section>
+"""
+page("what-we-do.html", "What We Do", wwd,
+     "ARI's advocacy, education and thought leadership on responsible infrastructure in Maine.",
+     pills=[("advocacy", "Advocacy"), ("education", "Education"), ("thought-leadership", "Thought leadership")])
+
+# ---------------------------------------------------------------- campaigns
+camp = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Campaigns</h1>
+  <p>Where we're working now.</p>
+</div></section>
+
+<section class="block" id="current">
+  <div class="wrap">
+    <div class="campaign">
+      <p class="kicker">Current campaign &middot; Maine PUC Docket 2025-00276</p>
+      <h2>CMP's Greater Portland Transmission Upgrades</h2>
+      <p>CMP proposes a new 115 kV line whose route would do lasting damage to neighborhoods, the Falmouth school campus and conserved land. We're asking for an independent check on what Greater Portland really needs. If a need is established, we want the right solution worked out together, along existing highway and rail corridors rather than through neighborhoods.</p>
+      <p>Everything about the case, the impacts, the dates and what you can do is on the campaign site.</p>
+      <p><a class="btn btn-primary" href="{CAMPAIGN}">Visit stopthecmpline.com &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="past">
+  <div class="wrap narrow">
+    <h2>Past campaigns</h2>
+    <p>The CMP case is our first. Campaigns will be listed here when they finish, with what came of them.</p>
+  </div>
+</section>
+"""
+page("campaigns.html", "Campaigns", camp, "ARI's campaigns, starting with CMP's proposed Greater Portland transmission line.")
+
+# ---------------------------------------------------------------- resources
+
+
+def res(items):
+    out = []
+    for it in items:
+        title, url, meta, desc = it[:4]
+        stance = it[4] if len(it) > 4 else ""
+        s = f'<p class="stance">{stance}</p>' if stance else ""
+        m = f' <span class="meta">&middot; {meta}</span>' if meta else ""
+        out.append(f'<li><a class="title" href="{url}">{title}</a>{m}<p>{desc}</p>{s}</li>')
+    return '<ul class="res-list">\n' + "\n".join(out) + "\n</ul>"
+
+
+have_your_say = res([
+    ("How to file a public comment (PDF)", "https://www.maine.gov/meopa/sites/maine.gov.meopa/files/inline-files/Filing%20a%20public%20comment.pdf",
+     "Office of the Public Advocate", "Step-by-step guide to commenting in a PUC case."),
+    ("Filing comments in a case docket (PDF)", "https://www.maine.gov/meopa/sites/maine.gov.meopa/files/inline-files/Filing%20Comments%20in%20a%20Case%20Docket.pdf",
+     "Office of the Public Advocate", "How to attach your comments to a specific case."),
+    ("Commenting vs. taking part as a party (PDF)", "https://www.maine.gov/meopa/sites/maine.gov.meopa/files/inline-files/Case%20participation.pdf",
+     "Office of the Public Advocate", "The difference between filing a comment and intervening in a case."),
+    ("How to participate", "https://www.maine.gov/mpuc/about/how-to-participate",
+     "Maine Public Utilities Commission", "The Commission's own guide to taking part in its cases."),
+    ("PUC case search", "https://mpuc-cms.maine.gov/CQM.Public.WebUI/",
+     "Maine Public Utilities Commission", "Look up any case by its docket number, for example 2025-00276. Comments filed there are public."),
+])
+
+key_cases = res([
+    ("CMP Greater Portland Transmission Upgrades", "https://mpuc-cms.maine.gov/CQM.Public.WebUI/",
+     "Docket 2025-00276", "CMP's request for approval of a new 115 kV line and substation work from Cumberland to Portland. The PUC is reviewing it now. ARI coordinates the Landowner Intervenors in the case. Search the docket number in the PUC's case system; more on <a href=\"" + CAMPAIGN + "\">stopthecmpline.com</a>."),
+    ("Falmouth Town Council resolution", "https://www.falmouthme.org/m/newsflash/home/detail/126",
+     "Town of Falmouth, Oct 2026", "The Council's resolution opposing CMP's application as submitted."),
+    ("CMP's 2026 rate case", "https://themainemonitor.org/regulator-considering-cmp-whistleblower-complaint-rate-case/",
+     "The Maine Monitor, Nov 20, 2026", "The PUC denied part of CMP's temporary rate increase in October and is weighing a whistleblower complaint in the case. A decision is expected in 2027."),
+    ("CMP's five-year rate plan, dismissed", "https://www.maine.gov/meopa/about/news/public-advocate-applauds-puc-decision-dismiss-cmps-five-year-rate-proposal",
+     "Office of the Public Advocate, Nov 2025", "The PUC dismissed CMP's five-year rate proposal in November 2025."),
+    ("Non-wires alternatives assessment (PDF)", "https://www.maine.gov/mpuc/sites/maine.gov.mpuc/files/inline-files/NWA%20Report-Final.pdf",
+     "Maine Public Utilities Commission, 2026", "The PUC's look at alternatives to building new wires."),
+    ("New England Clean Energy Connect (NECEC)", "https://www.courts.maine.gov/news/necec/2022me48.pdf",
+     "History &middot; Docket 2017-00232", "CMP's line from Québec to Lewiston. Voters rejected it in 2021; the courts let it be finished, and it was energized in January 2026. Link: the Maine Supreme Judicial Court's 2022 opinion."),
+    ("New federal permitting law (BAAJA)", "https://bipartisanpolicy.org/explainer/explaining-the-bipartisan-american-affordability-and-jobs-act/",
+     "Signed Dec 3, 2026 &middot; explainer from the Bipartisan Policy Center", "Lets federal regulators permit interstate lines of 230 kV and up when a state denies them or doesn't act within a year. For lines under 230 kV, like CMP's proposed 115 kV line, the PUC remains the last full review."),
+    ("Northern Pass (New Hampshire)", "https://www.nhpr.org/nh-news/2018-02-01/site-evaluation-committee-casts-unanimous-vote-against-northern-pass-project",
+     "NHPR, Feb 1, 2018", "New Hampshire's siting committee unanimously denied this line in 2018, citing effects on the region, tourism and property values. The project was abandoned in 2019. A regional comparison; New Hampshire's law differs from Maine's."),
+])
+
+reform = res([
+    ("Delivering Maine's Energy Future", "https://runtefor146.org/#energy",
+     "Rep. Gerry Runte (D-York), Energy, Utilities and Technology Committee", "A framework and three draft bills: define each grid need first, compare new wires with demand flexibility, storage and local generation on equal terms, tie utility earnings to customer outcomes, and lower the cost of financing transmission. Includes a one-page summary and the bill drafts."),
+    ("LD 2113 (2026): long-range grid strategy", "https://legislature.maine.gov/legis/bills/display_ps.asp?ld=2113&snum=132",
+     "Maine Legislature", "Rep. Runte's 2026 bill to tie utility planning to a 10-year state grid strategy. It did not pass."),
+    ("Bolstering utility accountability and performance", "https://www.canarymedia.com/articles/enn/after-referendum-maine-advocates-and-lawmakers-look-to-bolster-utility-accountability-and-performance",
+     "Canary Media / Maine Morning Star, Jan 9, 2024", "A plain-language account of performance-based ratemaking, which ties what utilities earn to how well they serve customers."),
+    ("Energy, Utilities and Technology Committee", "https://legislature.maine.gov/doc/5061",
+     "Maine Legislature", "The committee that writes Maine's utility laws."),
+])
+
+agencies = res([
+    ("Office of the Public Advocate", "https://www.maine.gov/meopa/puc-information",
+     "State of Maine", "The state office that represents residential ratepayers before the PUC."),
+    ("What's driving CMP bills, 2020–2026 (PDF)", "https://www.maine.gov/meopa/sites/maine.gov.meopa/files/inline-files/2026-10-7%20CMP%20bill%20cost%20drivers%20(2020-2026).pdf",
+     "Office of the Public Advocate, Oct 7, 2026", "The ratepayer advocate's breakdown of what has pushed CMP bills up."),
+    ("Maine Public Utilities Commission", "https://www.maine.gov/mpuc/",
+     "State of Maine", "The three-member commission that decides whether lines like CMP's get built."),
+    ("Maine Transmission Infrastructure Study", "https://www.maine.gov/energy/current-studies/transmission-infrastructure-study",
+     "Department of Energy Resources, Sept 2026", "The state's transmission study for the Legislature, including findings on co-locating lines with transportation corridors and on undergrounding.",
+     "Note: the study concludes the region will need new transmission."),
+    ("Factors driving electricity prices in Maine (PDF)", "https://www.maine.gov/energy/sites/maine.gov.energy/files/2026-02/Factors%20Driving%20Electricity%20Prices%20in%20Maine%20Feb%202026%20Brattle%20for%20DOER.pdf",
+     "Department of Energy Resources, Feb 2026", "An independent consultant's breakdown of why Maine's prices are what they are."),
+    ("Regional Electricity Outlook", "https://www.iso-ne.com/about/regional-electricity-outlook/",
+     "ISO New England", "The regional grid operator's view of demand and supply."),
+    ("Maine law: approval for new transmission lines", "https://legislature.maine.gov/statutes/35-A/title35-Asec3132.html",
+     "35-A M.R.S. &sect; 3132", "The statute behind every transmission line case at the PUC."),
+    ("Maine law: non-wires alternatives", "https://legislature.maine.gov/legis/statutes/35-a/title35-Asec3132-C.html",
+     "35-A M.R.S. &sect; 3132-C", "Requires a look at alternatives to building new wires."),
+])
+
+groups = res([
+    ("Natural Resources Council of Maine", "https://www.nrcm.org/blog/holding-maine-utilities-accountable/",
+     "Holding Maine utilities accountable", "Maine's largest environmental group on utility accountability.", "Opposed NECEC."),
+    ("Sierra Club Maine", "https://www.sierraclub.org/maine/necec-cmp-transmission-line",
+     "The NECEC fight", "History of the fight over CMP's last major line.", "Opposed NECEC."),
+    ("Conservation Law Foundation", "https://www.maine.gov/energy/sites/maine.gov.energy/files/inline-files/20260910%20CLF_CTM_DER_.pdf",
+     "Comments to the Department of Energy Resources, Sept 2026 (PDF)", "Argues that local energy resources can defer grid spending.", "Signed the 2019 NECEC settlement."),
+    ("Acadia Center", "https://acadiacenter.org/resource/grid-modernization-and-utility-reform-policy-options/",
+     "Grid modernization and utility reform options", "A regional think tank's menu of utility-reform tools.", "Signed the 2019 NECEC settlement."),
+])
+
+better = res([
+    ("Big wires, small wires, and non-wires", "https://rmi.org/resources/big-wires-small-wires-and-non-wires-solutions-to-electrify-everything/",
+     "RMI", "The case for using grid-enhancing technologies and better conductors alongside new lines."),
+    ("When grid technology and local resources can stand in for new wires", "https://www.rff.org/publications/reports/expanding-the-possibilities-when-and-where-can-grid-enhancing-technologies-distributed-energy-resources-and-microgrids-support-the-grid-of-the-future/",
+     "Resources for the Future", "A research report on when the alternatives work, and when they don't."),
+    ("Software won't expand the grid", "https://thebreakthrough.org/issues/energy/software-wont-expand-the-grid",
+     "Breakthrough Institute", "A skeptical view of grid-enhancing technologies, for balance."),
+    ("Transmission along highways", "https://pv-magazine-usa.com/2026/11/04/federal-and-state-governments-pursue-transmission-along-highways/",
+     "pv magazine, Nov 4, 2026", "How federal and state governments are putting new lines in highway corridors."),
+    ("Transmission in existing rights-of-way: case studies (PDF)", "https://www.pnnl.gov/sites/default/files/media/file/Appendix%20F%20-%20Transmission%20in%20ROW%20Case%20Studies.pdf",
+     "Pacific Northwest National Laboratory", "National lab case studies, including buried lines."),
+    ("LD 1726 (2025) summary (PDF)", "https://lldc.mainelegislature.org/Open/Sums/132/sum132-LD-1726.pdf",
+     "Maine Legislature", "A 2025 Maine law that adds advanced conductors and grid-enhancing technologies to utility grid plans."),
+])
+
+NEWS = [
+    ("Dec 10, 2026", "A CMP transmission line project is getting pushback in Greater Portland. Here's what you need to know.", "Portland Press Herald",
+     "https://www.pressherald.com/2026/12/10/a-cmp-transmission-line-project-is-getting-pushback-in-greater-portland-heres-what-you-need-to-know/"),
+    ("Nov 24, 2026", "Communities impacted by CMP transmission upgrades proposal are speaking out", "WMTW",
+     "https://www.wmtw.com/article/communities-impacted-by-cmp-transmission-upgrades-proposal-are-speaking-out/74524262"),
+    ("Nov 20, 2026", "Regulator considering CMP whistleblower complaint in rate case", "The Maine Monitor",
+     "https://themainemonitor.org/regulator-considering-cmp-whistleblower-complaint-rate-case/"),
+    ("Nov 9, 2026", "Westbrook residents discuss Central Maine Power's Greater Portland Transmission Project", "WGME",
+     "https://wgme.com/news/local/westbrook-residents-discuss-central-maine-powers-greater-portland-transmission-project-maine-utility"),
+    ("Oct 19, 2026", "Portland officials urged to advocate for residents affected by CMP transmission project", "Portland Press Herald",
+     "https://www.pressherald.com/2026/10/19/portland-officials-urged-to-stand-against-cmp-transmission-project/"),
+    ("Oct 19, 2026", "Portland residents push back against CMP infrastructure plans", "WGME",
+     "https://wgme.com/newsletter-daily/portland-residents-push-back-against-cmp-infrastructure-plans-maine-central-maine-power-substation"),
+    ("Oct 16, 2026", "Falmouth passes resolution opposing CMP transmission project", "Portland Press Herald",
+     "https://www.pressherald.com/2026/10/16/falmouth-passes-resolution-opposing-cmp-transmission-project/"),
+    ("Oct 9, 2026", "Falmouth residents rally against proposed CMP transmission line upgrade", "Portland Press Herald",
+     "https://www.pressherald.com/2026/10/09/falmouth-residents-rally-against-proposed-cmp-transmission-line-upgrade/"),
+    ("Oct 6, 2026", "Maine regulators reject part of CMP's temporary rate increase", "WMTW",
+     "https://www.wmtw.com/article/central-maine-power-rate-hike-request-denied-puc/74049374"),
+    ("Nov 18, 2025", "Central Maine Power's 5-year rate hike proposal has been denied", "Bangor Daily News",
+     "https://www.bangordailynews.com/2025/11/18/business/cmp-5-year-rate-hike-denied/"),
+]
+news = '<ul class="res-list">\n' + "\n".join(
+    f'<li><a class="title" href="{u}">{h}</a><p class="meta">{o} &middot; {d}</p></li>' for d, h, o, u in NEWS) + "\n</ul>"
+
+resources = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Resources</h1>
+  <p>Where to learn more about utilities, transmission and grid planning in Maine.</p>
+</div></section>
+
+<section class="block" id="have-your-say">
+  <div class="wrap narrow">
+    <p class="res-intro">We link to these sources for information. Listing a group, agency, official or article doesn't mean they endorse ARI, and we don't speak for them.</p>
+    <h2>Have your say at the PUC</h2>
+    <p>Anyone can file a public comment in a PUC case. Comments become part of the public case file.</p>
+    {have_your_say}
+  </div>
+</section>
+
+<section class="block alt" id="key-cases">
+  <div class="wrap narrow">
+    <h2>Key cases</h2>
+    <p>Cases and decisions that shape how lines get built in Maine.</p>
+    {key_cases}
+  </div>
+</section>
+
+<section class="block" id="reform-voices">
+  <div class="wrap narrow">
+    <h2>Reform voices</h2>
+    <p>Legislators and writers working on how Maine plans and pays for its grid.</p>
+    {reform}
+  </div>
+</section>
+
+<section class="block alt" id="agencies">
+  <div class="wrap narrow">
+    <h2>Public agencies and official data</h2>
+    {agencies}
+  </div>
+</section>
+
+<section class="block" id="groups">
+  <div class="wrap narrow">
+    <h2>Groups working on utility accountability</h2>
+    <p class="note">ARI is not affiliated with these groups and doesn't speak for them. Maine's environmental groups split over NECEC, CMP's last major line, so we note where each stood.</p>
+    {groups}
+  </div>
+</section>
+
+<section class="block alt" id="better-ways">
+  <div class="wrap narrow">
+    <h2>Better ways to build</h2>
+    <p>Plain explainers on alternatives to new lines through neighborhoods, including one skeptical view.</p>
+    {better}
+  </div>
+</section>
+
+<section class="block" id="in-the-news">
+  <div class="wrap narrow">
+    <h2>In the news</h2>
+    <p>Recent coverage, newest first.</p>
+    {news}
+  </div>
+</section>
+"""
+page("resources.html", "Resources", resources,
+     "Where to learn more about utilities, transmission and grid planning in Maine: how to comment at the PUC, key cases, reform voices, agencies, groups and news.",
+     pills=[("have-your-say", "Have your say"), ("key-cases", "Key cases"), ("reform-voices", "Reform voices"),
+            ("agencies", "Public agencies"), ("groups", "Groups"), ("better-ways", "Better ways to build"),
+            ("in-the-news", "In the news")])
+
+# ---------------------------------------------------------------- contact
+contact = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Contact</h1>
+  <p>Questions, ideas, or a hand to lend: we'd like to hear from you.</p>
+</div></section>
+
+<section class="block" id="email">
+  <div class="wrap narrow">
+    <h2>Email us</h2>
+    <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </div>
+</section>
+
+<section class="block alt" id="volunteer">
+  <div class="wrap narrow">
+    <h2>Volunteer</h2>
+    <p>Talk to your neighbors, come to a town council meeting, write a letter to the editor, or help with research and outreach. Write to <a href="mailto:{EMAIL}?subject=Volunteering">{EMAIL}</a> and tell us what you'd like to do.</p>
+  </div>
+</section>
+
+<section class="block" id="press">
+  <div class="wrap narrow">
+    <h2>Press</h2>
+    <p>Reporters: write to <a href="mailto:{EMAIL}?subject=Press%20inquiry">{EMAIL}</a> and we'll connect you with the right person.</p>
+  </div>
+</section>
+
+<section class="block alt" id="follow">
+  <div class="wrap narrow">
+    <h2>Stay in the loop</h2>
+    {signup()}
+  </div>
+</section>
+"""
+page("contact.html", "Contact", contact, "Contact the Alliance for Responsible Infrastructure.",
+     pills=[("email", "Email"), ("volunteer", "Volunteer"), ("press", "Press"), ("follow", "Stay in the loop")])
+
+# ---------------------------------------------------------------- donate
+donate = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Donate</h1>
+  <p>If affected neighbors don't put the evidence on the record, no one will.</p>
+</div></section>
+
+<section class="block" id="give">
+  <div class="wrap narrow">
+    <h2>Give to the current campaign</h2>
+    <p>Gifts through our GoFundMe support the Landowner Intervenors' work in the CMP case: independent experts, counsel and the case record. A small group of neighbors put up the seed money; finishing takes all of us.</p>
+    <p><a class="btn btn-primary" href="{GOFUNDME}">Donate on GoFundMe &#8599;</a></p>
+  </div>
+</section>
+
+<section class="block alt" id="other-ways">
+  <div class="wrap narrow">
+    <h2>Other ways to help</h2>
+    <ul>
+      <li>Share the GoFundMe with a personal note. A short message from someone they know works best.</li>
+      <li>Host a kitchen-table talk with a few neighbors; ARI can join to answer questions.</li>
+      <li><a href="contact.html#volunteer">Volunteer</a> your time.</li>
+      <li>Questions about giving: <a href="mailto:{EMAIL}?subject=Donations">{EMAIL}</a>.</li>
+    </ul>
+  </div>
+</section>
+"""
+page("donate.html", "Donate", donate, "Support the Alliance for Responsible Infrastructure.",
+     pills=[("give", "Give"), ("other-ways", "Other ways to help")])
+
+(OUT / ".nojekyll").write_text("")
+print("built:", sorted(p.name for p in OUT.glob("*.html")))
