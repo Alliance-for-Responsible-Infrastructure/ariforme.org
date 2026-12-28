@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Build ariforme.org: writes site/*.html from the page content below.
+"""Build ariforme.org: writes docs/*.html from the page content below.
 
 Every page shares one header, footer and stylesheet. Edit the content here, run
 `python3 build.py`, check the pages in a browser, then commit and push (GitHub Pages
 serves the docs/ folder). Copy follows the ARI communications guide; run its copy
 check (section 9) on any change.
 
-PREVIEW = True adds a "preview" banner and keeps search engines out. Set it to False
-at launch, when ariforme.org is pointed here.
+PREVIEW = True adds a "preview" banner and keeps search engines out. It has been False
+since launch (Dec 28, 2026).
 """
 from pathlib import Path
 
-PREVIEW = True
+PREVIEW = False
 OUT = Path(__file__).parent / "docs"
 
 GOFUNDME = "https://www.gofundme.com/f/fund-cmp-corridor-intervenors"
@@ -579,4 +579,5 @@ page("donate.html", "Donate", donate, "Support the Alliance for Responsible Infr
      pills=[("give", "Give"), ("other-ways", "Other ways to help")])
 
 (OUT / ".nojekyll").write_text("")
+(OUT / "CNAME").write_text("ariforme.org\n")  # custom domain for GitHub Pages
 print("built:", sorted(p.name for p in OUT.glob("*.html")))
