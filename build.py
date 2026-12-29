@@ -76,7 +76,7 @@ def page(slug, title, body, desc, pills=None):
     <div class="cols">
       <div>
         <img src="assets/ari-logo-white.png" alt="Alliance for Responsible Infrastructure" width="260" height="40">
-        <p>Responsible infrastructure for Maine. We aren't against progress. We're for getting it right.</p>
+        <p>Working toward real progress for all of Maine.</p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -110,14 +110,16 @@ def page(slug, title, body, desc, pills=None):
 
 # ---------------------------------------------------------------- shared copy
 PRINCIPLES = [
-    ("Meet the real need",
-     "Maine needs reliable power, including for electrification. Projects should be sized to a need that has been independently checked, then designed to fit it."),
+    ("Meet the real need with the right solution",
+     "Maine needs reliable power at a price people can afford. Every project should start with an independently checked need, then a fair comparison of the ways to meet it."),
     ("Do the least harm",
-     "Build along existing highway and rail corridors first. Bury lines where they must pass homes, schools and public spaces. Consider storage, demand management and other non-wires options before new lines."),
+     "Co-locate utility assets with transportation corridors to avoid homes, schools and public spaces. Bury lines to protect people, property values and the environment. Independently assess alternative solutions before building new lines."),
     ("Protect what makes Maine, Maine",
      "Infrastructure should fit the places and close-knit communities people live here for, not run over them."),
     ("People deserve a real say",
-     "Communities should hear about a project before it is filed, not after, and have a meaningful part in decisions that shape their future."),
+     "Engage communities early, so they have a meaningful say in decisions that shape their future and projects work alongside the values we're working to protect."),
+    ("Reward better solutions",
+     "The current system isn't working. Affordability and sustainability call for a different approach: rules that foster innovation, and incentives that reward saving customers money, not just building more."),
 ]
 PROGRAMS = [
     ("advocacy", "Advocacy",
@@ -138,8 +140,8 @@ program_cards = "\n".join(
 home = f"""
 <section class="hero">
   <div class="wrap">
-    <h1>Responsible Infrastructure for Maine</h1>
-    <p class="sub">We aren't against progress. We're for getting it right.</p>
+    <h1>Working toward real progress for all of Maine</h1>
+    <p class="sub">The way we plan and pay for infrastructure isn't working. We're helping build a better one.</p>
     <p class="lede">The Alliance for Responsible Infrastructure stands for responsible, sustainable investment in the infrastructure Maine needs to grow, balanced with protecting the communities, landscapes and quality of life that make Maine, Maine.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#what-we-do">See what we do</a>
@@ -160,8 +162,8 @@ home = f"""
 
 <section class="block alt" id="what-we-stand-for">
   <div class="wrap">
-    <p class="kicker">What we stand for</p>
-    <h2>Four principles</h2>
+    <p class="kicker">Our principles</p>
+    <h2>What we stand for</h2>
     <div class="grid grid-2x2">
 {principles_cards}
     </div>
@@ -207,7 +209,7 @@ home = f"""
 </section>
 """
 page("index.html", "Home", home,
-     "The Alliance for Responsible Infrastructure: responsible infrastructure for Maine. We aren't against progress. We're for getting it right.")
+     "The Alliance for Responsible Infrastructure: working toward real progress for all of Maine. The way we plan and pay for infrastructure isn't working. We're helping build a better one.")
 
 # ---------------------------------------------------------------- about
 about = f"""

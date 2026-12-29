@@ -107,3 +107,5 @@ section.block.alt{background:var(--cream)}
 .site-footer .signup input{border-color:#2c4436}
 .grid-2x2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:720px){.grid-2x2{grid-template-columns:1fr}}
+.grid-2x2>.principle:last-child:nth-child(odd){grid-column:1/-1}
+.hero h1{text-wrap:balance}
