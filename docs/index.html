@@ -29,55 +29,80 @@
 
 <main>
 
-<section class="hero hero-photo">
+<section class="slider" id="slider" aria-roledescription="carousel" aria-label="Highlights">
+<article class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 5">
+  <img class="bg" src="assets/photos/casco-bay.jpg" alt="Portland, its harbor and the islands of Casco Bay from the air">
   <div class="wrap">
     <h1>Working toward real progress for all of Maine</h1>
     <p class="sub">The way we plan and pay for infrastructure isn't working. We're helping build a better one.</p>
-    <nav class="hero-links" aria-label="On this page">
-<a href="#who-we-are">Who we are</a>
-<a href="#what-we-stand-for">What we stand for</a>
-<a href="#what-we-do">What we do</a>
-<a href="#current-campaign">Current campaign</a>
+    <nav class="hero-links" aria-label="Learn more">
+<a href="about.html">Who we are</a>
+<a href="principles.html">What we stand for</a>
+<a href="what-we-do.html">What we do</a>
+<a href="campaigns.html">Current campaign</a>
     </nav>
   </div>
-</section>
-
-<section class="tile" id="who-we-are">
-  <div class="tile-photo"><img src="assets/photos/east-end.jpg" alt="Homes on Portland's East End, seen from the air" loading="lazy"></div>
-  <div class="tile-text">
+</article>
+<article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" inert>
+  <img class="bg" src="assets/photos/east-end.jpg" alt="Homes on Portland's East End, seen from the air">
+  <div class="wrap">
     <p class="kicker">Who we are</p>
     <h2>Mainers with the expertise to help build it right</h2>
-    <p>Neighbors from many backgrounds, giving our time to improve how Maine plans for its future.</p>
+    <p class="sub">Neighbors from many backgrounds, giving our time to improve how Maine plans for its future.</p>
     <p><a class="btn btn-primary" href="about.html">Meet ARI &rarr;</a></p>
   </div>
-</section>
-<section class="tile" id="what-we-stand-for">
-  <div class="tile-photo"><img src="assets/photos/mackworth.jpg" alt="Mackworth Island and the Falmouth shore from the air" loading="lazy"></div>
-  <div class="tile-text">
+</article>
+<article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" inert>
+  <img class="bg" src="assets/photos/mackworth.jpg" alt="Mackworth Island and the Falmouth shore from the air">
+  <div class="wrap">
     <p class="kicker">What we stand for</p>
     <h2>The right solution, at a price people can afford</h2>
-    <p>Five principles guide our work, from meeting the real need to rewarding better solutions.</p>
-    <p><a class="btn btn-primary" href="about.html#principles">Read our principles &rarr;</a></p>
+    <p class="sub">Five principles guide our work, from meeting the real need to rewarding better solutions.</p>
+    <p><a class="btn btn-primary" href="principles.html">Read our principles &rarr;</a></p>
   </div>
-</section>
-<section class="tile" id="what-we-do">
-  <div class="tile-photo"><img src="assets/photos/house-chamber.jpg" alt="The House chamber in the Maine State House, Augusta" loading="lazy"></div>
-  <div class="tile-text">
+</article>
+<article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" inert>
+  <img class="bg" src="assets/photos/house-chamber.jpg" alt="The House chamber in the Maine State House, Augusta">
+  <div class="wrap">
     <p class="kicker">What we do</p>
     <h2>Advocacy, education and thought leadership</h2>
-    <p>We work at the Public Utilities Commission, in town halls and in Augusta, and we help neighbors take part.</p>
+    <p class="sub">We work at the Public Utilities Commission, in town halls and in Augusta, and we help neighbors take part.</p>
     <p><a class="btn btn-primary" href="what-we-do.html">See our work &rarr;</a></p>
   </div>
-</section>
-<section class="tile" id="current-campaign">
-  <div class="tile-photo"><img src="assets/photos/back-cove.jpg" alt="Back Cove and Portland from the air" loading="lazy"></div>
-  <div class="tile-text">
+</article>
+<article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" inert>
+  <img class="bg" src="assets/photos/back-cove.jpg" alt="Back Cove and Portland from the air">
+  <div class="wrap">
     <p class="kicker">Current campaign</p>
     <h2>CMP's Greater Portland Transmission Upgrades</h2>
-    <p>We're asking for an independent check on what Greater Portland really needs before any new high-voltage line is approved.</p>
+    <p class="sub">We're asking for an independent check on what Greater Portland really needs before any new high-voltage line is approved.</p>
     <p><a class="btn btn-primary" href="campaigns.html">See the campaign &rarr;</a></p>
   </div>
+</article>
+<div class="slider-ctl"><div class="wrap">
+  <div class="dots"><button type="button" class="dot" aria-label="Show slide 1: Welcome"></button><button type="button" class="dot" aria-label="Show slide 2: Who we are"></button><button type="button" class="dot" aria-label="Show slide 3: What we stand for"></button><button type="button" class="dot" aria-label="Show slide 4: What we do"></button><button type="button" class="dot" aria-label="Show slide 5: Current campaign"></button></div>
+  <div class="ctl-btns"><button type="button" class="prev" aria-label="Previous slide">&larr;</button><button type="button" class="pause">Pause</button><button type="button" class="next" aria-label="Next slide">&rarr;</button></div>
+</div></div>
 </section>
+
+<section class="minis" aria-label="Sections"><div class="wrap">
+<a class="mini" href="about.html">
+  <img src="assets/photos/east-end-small.jpg" alt="" loading="lazy">
+  <span><b>Who we are</b>Mainers with the expertise to help build it right</span>
+</a>
+<a class="mini" href="principles.html">
+  <img src="assets/photos/mackworth-small.jpg" alt="" loading="lazy">
+  <span><b>What we stand for</b>The right solution, at a price people can afford</span>
+</a>
+<a class="mini" href="what-we-do.html">
+  <img src="assets/photos/house-chamber-small.jpg" alt="" loading="lazy">
+  <span><b>What we do</b>Advocacy, education and thought leadership</span>
+</a>
+<a class="mini" href="campaigns.html">
+  <img src="assets/photos/back-cove-small.jpg" alt="" loading="lazy">
+  <span><b>Current campaign</b>CMP's Greater Portland Transmission Upgrades</span>
+</a>
+</div></section>
 
 <section class="block" id="stay-informed">
   <div class="wrap narrow">
@@ -112,6 +137,7 @@
         <h3>Explore</h3>
         <ul>
           <li><a href="about.html">About</a></li>
+          <li><a href="principles.html">What We Stand For</a></li>
           <li><a href="what-we-do.html">What We Do</a></li>
           <li><a href="campaigns.html">Campaigns</a></li>
           <li><a href="resources.html">Resources</a></li>

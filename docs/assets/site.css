@@ -110,18 +110,39 @@ section.block.alt{background:var(--cream)}
 .grid-2x2>.principle:last-child:nth-child(odd){grid-column:1/-1}
 .hero h1{text-wrap:balance}
 
-/* photo home page */
-.hero-photo{background:linear-gradient(90deg,rgba(16,35,26,.84) 0%,rgba(16,35,26,.66) 45%,rgba(16,35,26,.12) 100%),url(photos/casco-bay.jpg) center 58%/cover;padding:120px 0 110px}
-.hero-photo .sub{max-width:25em;color:#c4ecd3}
-.hero-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+/* rotating header */
+.slider{position:relative;display:grid;background:var(--deep);color:#fff;overflow:hidden}
+.slide{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:600px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.slide.on{opacity:1;visibility:visible}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,35,26,.88) 0%,rgba(16,35,26,.7) 45%,rgba(16,35,26,.12) 100%)}
+.slide .wrap{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:112px}
+.slide h1,.slide h2{color:#fff;text-wrap:balance;max-width:14em}
+.slide h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;font-stretch:92%}
+.slide .kicker{color:#c4ecd3}
+.slide .sub{font-family:var(--disp);font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:600;color:#c4ecd3;max-width:25em;line-height:1.4}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-links a{font-family:var(--disp);font-weight:700;color:#fff;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:.6em 1.3em;line-height:1.2}
 .hero-links a:hover{background:#fff;color:var(--pine)}
-.tile{display:grid;grid-template-columns:1fr 1fr;min-height:440px;background:#fff}
-.tile:nth-of-type(odd){background:var(--cream)}
-.tile:nth-of-type(odd) .tile-photo{order:2}
-.tile-photo img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.tile-photo{position:relative;min-height:260px}
-.tile-text{align-self:center;padding:56px;max-width:600px}
-.tile:nth-of-type(odd) .tile-text{justify-self:end}
+.slider-ctl{position:absolute;left:0;right:0;bottom:22px;z-index:3}
+.slider-ctl .wrap{display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;margin-left:-10px}
+.dot{width:32px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.dot::before{content:"";display:block;width:12px;height:12px;margin:auto;border:2px solid #fff;border-radius:50%}
+.dot[aria-current="true"]::before{background:#fff}
+.ctl-btns{display:flex;gap:6px}
+.ctl-btns button{min-width:44px;min-height:44px;padding:0 14px;border:1.5px solid rgba(255,255,255,.7);border-radius:8px;background:rgba(16,35,26,.6);color:#fff;font:600 1rem var(--disp);cursor:pointer}
+.ctl-btns button:hover{background:#fff;color:var(--pine)}
+.slider :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+/* section cards under the header */
+.minis{background:var(--cream);padding:40px 0;border-bottom:1px solid var(--line)}
+.minis .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mini{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);line-height:1.35;font-size:1rem}
+.mini:hover{border-color:var(--rust)}
+.mini img{display:block;width:100%;height:130px;object-fit:cover}
+.mini span{padding:14px 16px 18px}
+.mini b{display:block;font-family:var(--disp);font-size:1.1rem;color:var(--pine);margin-bottom:4px}
 .site-footer .fine a{color:inherit}
-@media (max-width:760px){.hero-photo{background:linear-gradient(rgba(16,35,26,.68),rgba(16,35,26,.6)),url(photos/casco-bay.jpg) 80% 58%/cover}.tile{grid-template-columns:1fr;min-height:0}.tile:nth-of-type(odd) .tile-photo{order:0}.tile-text{padding:32px 24px 44px}.hero-photo{padding:72px 0 64px}}
+@media (max-width:900px){.minis .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.slide{min-height:560px}.slide::after{background:rgba(16,35,26,.66)}.slide .bg{object-position:75% 58%}.slide .wrap{padding-top:44px;padding-bottom:100px}.dot{width:26px}.minis .wrap{gap:12px}.mini img{height:90px}.mini{font-size:.92rem}.mini span{padding:12px}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}

@@ -82,6 +82,7 @@ def page(slug, title, body, desc, pills=None):
         <h3>Explore</h3>
         <ul>
           <li><a href="about.html">About</a></li>
+          <li><a href="principles.html">What We Stand For</a></li>
           <li><a href="what-we-do.html">What We Do</a></li>
           <li><a href="campaigns.html">Campaigns</a></li>
           <li><a href="resources.html">Resources</a></li>
@@ -143,7 +144,7 @@ TILES = [
      "Meet ARI", "about.html", "east-end.jpg", "Homes on Portland's East End, seen from the air"),
     ("what-we-stand-for", "What we stand for", "The right solution, at a price people can afford",
      "Five principles guide our work, from meeting the real need to rewarding better solutions.",
-     "Read our principles", "about.html#principles", "mackworth.jpg", "Mackworth Island and the Falmouth shore from the air"),
+     "Read our principles", "principles.html", "mackworth.jpg", "Mackworth Island and the Falmouth shore from the air"),
     ("what-we-do", "What we do", "Advocacy, education and thought leadership",
      "We work at the Public Utilities Commission, in town halls and in Augusta, and we help neighbors take part.",
      "See our work", "what-we-do.html", "house-chamber.jpg", "The House chamber in the Maine State House, Augusta"),
@@ -151,29 +152,45 @@ TILES = [
      "We're asking for an independent check on what Greater Portland really needs before any new high-voltage line is approved.",
      "See the campaign", "campaigns.html", "back-cove.jpg", "Back Cove and Portland from the air"),
 ]
-tile_links = "\n".join(f'<a href="#{a}">{k}</a>' for a, k, *_ in TILES)
-tiles = "\n".join(f"""<section class="tile" id="{a}">
-  <div class="tile-photo"><img src="assets/photos/{img}" alt="{alt}" loading="lazy"></div>
-  <div class="tile-text">
+page_links = "\n".join(f'<a href="{t[5]}">{t[1]}</a>' for t in TILES)
+slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(TILES) + 1}" aria-hidden="true" inert>
+  <img class="bg" src="assets/photos/{img}" alt="{alt}">
+  <div class="wrap">
     <p class="kicker">{k}</p>
     <h2>{h}</h2>
-    <p>{t}</p>
+    <p class="sub">{t}</p>
     <p><a class="btn btn-primary" href="{url}">{b} &rarr;</a></p>
   </div>
-</section>""" for a, k, h, t, b, url, img, alt in TILES)
+</article>""" for n, (a, k, h, t, b, url, img, alt) in enumerate(TILES, 2))
+cards = "\n".join(f"""<a class="mini" href="{url}">
+  <img src="assets/photos/{img.replace('.jpg', '-small.jpg')}" alt="" loading="lazy">
+  <span><b>{k}</b>{h}</span>
+</a>""" for a, k, h, t, b, url, img, alt in TILES)
+dots = "".join(f'<button type="button" class="dot" aria-label="Show slide {n}: {k}"></button>'
+               for n, k in enumerate(["Welcome"] + [t[1] for t in TILES], 1))
 
 home = f"""
-<section class="hero hero-photo">
+<section class="slider" id="slider" aria-roledescription="carousel" aria-label="Highlights">
+<article class="slide on" role="group" aria-roledescription="slide" aria-label="1 of {len(TILES) + 1}">
+  <img class="bg" src="assets/photos/casco-bay.jpg" alt="Portland, its harbor and the islands of Casco Bay from the air">
   <div class="wrap">
     <h1>Working toward real progress for all of Maine</h1>
     <p class="sub">The way we plan and pay for infrastructure isn't working. We're helping build a better one.</p>
-    <nav class="hero-links" aria-label="On this page">
-{tile_links}
+    <nav class="hero-links" aria-label="Learn more">
+{page_links}
     </nav>
   </div>
+</article>
+{slides}
+<div class="slider-ctl"><div class="wrap">
+  <div class="dots">{dots}</div>
+  <div class="ctl-btns"><button type="button" class="prev" aria-label="Previous slide">&larr;</button><button type="button" class="pause">Pause</button><button type="button" class="next" aria-label="Next slide">&rarr;</button></div>
+</div></div>
 </section>
 
-{tiles}
+<section class="minis" aria-label="Sections"><div class="wrap">
+{cards}
+</div></section>
 
 <section class="block" id="stay-informed">
   <div class="wrap narrow">
@@ -220,11 +237,10 @@ about = f"""
 </section>
 
 <section class="block" id="principles">
-  <div class="wrap">
+  <div class="wrap narrow">
     <h2>What we stand for</h2>
-    <div class="grid grid-2x2">
-{principles_cards}
-    </div>
+    <p>Meet the real need with the right solution. Do the least harm. Protect what makes Maine, Maine. People deserve a real say. Reward better solutions.</p>
+    <p><a class="btn btn-primary" href="principles.html">Read our principles &rarr;</a></p>
   </div>
 </section>
 
@@ -578,6 +594,22 @@ donate = f"""
 """
 page("donate.html", "Donate", donate, "Support the Alliance for Responsible Infrastructure.",
      pills=[("give", "Give"), ("other-ways", "Other ways to help")])
+
+page("principles.html", "What we stand for", f"""
+<section class="page-hero"><div class="wrap">
+  <h1>What we stand for</h1>
+  <p>Five principles guide our work on Maine's infrastructure.</p>
+</div></section>
+<section class="block alt" id="principles"><div class="wrap">
+  <div class="grid grid-2x2">
+{principles_cards}
+  </div>
+</div></section>
+<section class="block"><div class="wrap narrow">
+  <h2>How we put them to work</h2>
+  <p>These principles shape our advocacy, education and thought leadership, and what we're asking for in the current campaign.</p>
+  <p><a class="btn btn-primary" href="what-we-do.html">See our work &rarr;</a></p>
+</div></section>""", "The five principles that guide the Alliance for Responsible Infrastructure.")
 
 PHOTOS = [
     ("Portland, Maine, aerial photograph", "acediscovery", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Portland, Maine, aerial photograph.jpg"),

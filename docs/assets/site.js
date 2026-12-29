@@ -25,6 +25,42 @@
     });
   });
 
+  // Rotating header (same behavior as stopthecmpline.com): 8 seconds a slide; stops on hover, focus or Pause.
+  var root = document.getElementById('slider');
+  if (root) {
+    var slides = [].slice.call(root.querySelectorAll('.slide')), dots = [].slice.call(root.querySelectorAll('.dot'));
+    var pause = root.querySelector('.pause'), cur = 0, timer = null, hover = false, focus = false;
+    var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var show = function (n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { var on = i === cur; s.classList.toggle('on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.inert = !on; });
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    };
+    var run = function () {
+      clearInterval(timer);
+      pause.textContent = stopped ? 'Play' : 'Pause';
+      pause.setAttribute('aria-label', stopped ? 'Play rotating slides' : 'Pause rotating slides');
+      if (!stopped && !hover && !focus) timer = setInterval(function () { show(cur + 1); }, 8000);
+    };
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); run(); }); });
+    root.querySelector('.prev').addEventListener('click', function () { show(cur - 1); run(); });
+    root.querySelector('.next').addEventListener('click', function () { show(cur + 1); run(); });
+    pause.addEventListener('click', function () { stopped = !stopped; run(); });
+    root.addEventListener('mouseenter', function () { hover = true; run(); });
+    root.addEventListener('mouseleave', function () { hover = false; run(); });
+    root.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); run(); });
+    root.addEventListener('focusout', function () { focus = false; run(); });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); run(); }
+    }, { passive: true });
+    var m = /^#slide([1-5])$/.exec(location.hash);
+    show(m ? m[1] - 1 : 0); run();
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
