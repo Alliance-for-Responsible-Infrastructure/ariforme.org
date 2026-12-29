@@ -153,12 +153,13 @@ TILES = [
      "See our work", "what-we-do.html", "house-chamber.jpg", "The House chamber in the Maine State House, Augusta"),
     ("current-campaign", "Current campaign", "CMP's Greater Portland Transmission Upgrades",
      "We're asking for an independent check on what Greater Portland really needs before any new high-voltage line is approved.",
-     "See the campaign", "campaigns.html", "back-cove.jpg", "Back Cove and Portland from the air"),
+     "See the campaign", "campaigns.html", "route.jpg", "Aerial map of Greater Portland showing CMP's proposed route: the new line in orange, rebuilt lines in yellow"),
     ("work-with-us", "Work with us", "Let's build it right, together",
      "Volunteer, partner with us, or tell us about a project you're concerned about.",
      "Get involved", "work-with-us.html", "hands.jpg", "A group of people stacking their hands together"),
 ]
 page_links = "\n".join(f'<a href="{t[5]}">{t[1]}</a>' for t in TILES)
+MAP_NOTE = '\n  <p class="photo-note">CMP\'s proposed route, illustrative. Imagery &copy; Esri, Maxar, Earthstar Geographics</p>'
 slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(TILES) + 1}" aria-hidden="true" inert>
   <img class="bg bg-{a}" src="assets/photos/{img}" alt="{alt}">
   <div class="wrap">
@@ -166,7 +167,7 @@ slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription=
     <h2>{h}</h2>
     <p class="sub">{t}</p>
     <p><a class="btn btn-primary" href="{url}">{b} &rarr;</a></p>
-  </div>
+  </div>{MAP_NOTE if a == "current-campaign" else ""}
 </article>""" for n, (a, k, h, t, b, url, img, alt) in enumerate(TILES, 2))
 cards = "\n".join(f"""<a class="mini" href="{url}">
   <img src="assets/photos/{img.replace('.jpg', '-small.jpg')}" alt="" loading="lazy">
@@ -222,7 +223,7 @@ page("index.html", "Home", home,
 about = f"""
 <section class="page-hero"><div class="wrap">
   <h1>About ARI</h1>
-  <p>A volunteer coalition of Greater Portland neighbors working for infrastructure that fits Maine.</p>
+  <p>A volunteer coalition of neighbors from many backgrounds, working to improve how Maine plans for its future.</p>
 </div></section>
 
 <section class="block" id="who-we-are">
@@ -267,7 +268,7 @@ about = f"""
 </section>
 """
 page("about.html", "About", about,
-     "About the Alliance for Responsible Infrastructure, a volunteer coalition of Greater Portland neighbors.",
+     "About the Alliance for Responsible Infrastructure, a volunteer coalition of neighbors from many backgrounds.",
      pills=[("who-we-are", "Who we are"), ("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
 
 # ---------------------------------------------------------------- what we do
@@ -675,11 +676,11 @@ PHOTOS = [
     ("Portland East End Aerial", "formulanone", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "Portland East End Aerial (49244836638).jpg"),
     ("Martin Point, Mackworth Point and Mackworth Island", "Seasider53", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Martin Point, Mackworth Point and Mackworth Island.jpg"),
     ("House of Representatives Chamber, Maine State House", "w_lemay", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "House of Representatives Chamber, Maine State House, State Street and Capitol Street, Augusta, ME - 54366225842.jpg"),
-    ("Back Cove aerial 2024", "Seasider53", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Back Cove aerial 2024.jpg"),
 ]
 from urllib.parse import quote
 CC0 = '<li><a href="https://www.rawpixel.com/image/6031411/photo-image-desktop-wallpaper-public-domain-hand">Teamwork, hands close up</a> from rawpixel, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>'
-credits = CC0 + "\n" + "\n".join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{quote(f.replace(" ", "_"))}">{t}</a> by {a}, <a href="{u}">{l}</a></li>' for t, a, l, u, f in PHOTOS)
+MAP = '<li>Current campaign: illustrative map of CMP\'s proposed Phase 1 route, from <a href="https://www.stopthecmpline.com/the-case#map">stopthecmpline.com</a>. Imagery &copy; Esri, Maxar, Earthstar Geographics</li>'
+credits = MAP + "\n" + CC0 + "\n" + "\n".join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{quote(f.replace(" ", "_"))}">{t}</a> by {a}, <a href="{u}">{l}</a></li>' for t, a, l, u, f in PHOTOS)
 page("photo-credits.html", "Photo credits", f"""
 <section class="page-hero"><div class="wrap"><h1>Photo credits</h1></div></section>
 <section class="block"><div class="wrap narrow">

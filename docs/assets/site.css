@@ -154,3 +154,6 @@ section.block.alt{background:var(--cream)}
 @media (max-width:600px){.slide .bg-work-with-us{width:100%;object-position:48% 50%}}
 .page-hero .hero-mail{color:#fff;font-weight:700}
 .nav a{white-space:nowrap}
+.photo-note{position:absolute;right:16px;top:12px;z-index:1;margin:0;font-size:.8rem;color:#fff;background:rgba(16,35,26,.7);padding:3px 9px;border-radius:5px}
+.slide .bg-current-campaign{object-position:center 50%}
+@media (max-width:600px){.slide .bg-current-campaign{object-position:73% 50%}.photo-note{left:16px;right:auto;font-size:.72rem}}
