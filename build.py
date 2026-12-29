@@ -153,9 +153,9 @@ home = f"""
 <section class="block" id="who-we-are">
   <div class="wrap narrow">
     <p class="kicker">Who we are</p>
-    <h2>Neighbors who want Maine to build well</h2>
-    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of Greater Portland neighbors. We support the investment Maine needs to grow, and we're working to make sure it's done responsibly.</p>
-    <p>ARI began when neighbors in Portland, Falmouth and Cumberland learned that CMP planned a new high-voltage line through their communities, most of them from neighbors going door to door rather than from CMP. We're building ARI to last beyond any one project, so the communities that live with Maine's infrastructure have a real voice in how it's planned.</p>
+    <h2>Mainers with the expertise to help build it right</h2>
+    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of neighbors from many backgrounds. We are engineers, data scientists, technologists, biologists, epidemiologists, economists, lawyers, policy experts, community organizers and concerned residents. Together, we know how the energy industry works and how decisions get made in Augusta, and we're giving our time to improve how Maine plans for its future.</p>
+    <p>We support the investment Maine needs to grow. We bring independent analysis and local knowledge to the decisions that shape it, so the communities that live with Maine's infrastructure have a real voice in how it's planned.</p>
     <p><a class="more" href="about.html">More about ARI &rarr;</a></p>
   </div>
 </section>
@@ -236,7 +236,14 @@ about = f"""
   </div>
 </section>
 
-<section class="block" id="how-we-work">
+<section class="block" id="how-ari-started">
+  <div class="wrap narrow">
+    <h2>How ARI started</h2>
+    <p>ARI began when neighbors in Portland, Falmouth and Cumberland learned that CMP planned a new high-voltage line through their communities, most of them from neighbors going door to door rather than from CMP. We're building ARI to last beyond any one project.</p>
+  </div>
+</section>
+
+<section class="block alt" id="how-we-work">
   <div class="wrap narrow">
     <h2>How we work</h2>
     <p><strong>Facts from the public record.</strong> Every figure we publish comes from a public source, usually the utility's own filings, and we link to it.</p>
@@ -247,7 +254,7 @@ about = f"""
 """
 page("about.html", "About", about,
      "About the Alliance for Responsible Infrastructure, a volunteer coalition of Greater Portland neighbors.",
-     pills=[("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-we-work", "How we work")])
+     pills=[("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
 
 # ---------------------------------------------------------------- what we do
 wwd = f"""
