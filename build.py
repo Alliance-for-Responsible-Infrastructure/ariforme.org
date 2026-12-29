@@ -159,9 +159,11 @@ TILES = [
      "Get involved", "work-with-us.html", "hands.jpg", "A group of people stacking their hands together"),
 ]
 page_links = "\n".join(f'<a href="{t[5]}">{t[1]}</a>' for t in TILES)
+# On phones the campaign slide uses a closer crop of the route map.
+PHONE_PHOTO = '<source media="(max-width:600px)" srcset="assets/photos/route-phone.jpg">'
 MAP_NOTE = '\n  <p class="photo-note">CMP\'s proposed route, illustrative. Imagery &copy; Esri, Maxar, Earthstar Geographics</p>'
 slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(TILES) + 1}" aria-hidden="true" inert>
-  <img class="bg bg-{a}" src="assets/photos/{img}" alt="{alt}">
+  <picture>{PHONE_PHOTO if a == "current-campaign" else ""}<img class="bg bg-{a}" src="assets/photos/{img}" alt="{alt}"></picture>
   <div class="wrap">
     <p class="kicker">{k}</p>
     <h2>{h}</h2>
@@ -179,7 +181,7 @@ dots = "".join(f'<button type="button" class="dot" aria-label="Show slide {n}: {
 home = f"""
 <section class="slider" id="slider" aria-roledescription="carousel" aria-label="Highlights">
 <article class="slide on" role="group" aria-roledescription="slide" aria-label="1 of {len(TILES) + 1}">
-  <img class="bg" src="assets/photos/casco-bay.jpg" alt="Portland, its harbor and the islands of Casco Bay from the air">
+  <img class="bg bg-welcome" src="assets/photos/casco-bay.jpg" alt="Portland, its harbor and the islands of Casco Bay from the air">
   <div class="wrap">
     <h1>Working toward real progress for all of Maine</h1>
     <p class="sub">The way we plan and pay for infrastructure isn't working. We're helping build a better one.</p>

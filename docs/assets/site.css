@@ -144,16 +144,39 @@ section.block.alt{background:var(--cream)}
 .mini b{display:block;font-family:var(--disp);font-size:1.1rem;color:var(--pine);margin-bottom:4px}
 .site-footer .fine a{color:inherit}
 @media (max-width:900px){.minis .wrap{grid-template-columns:1fr 1fr}.mini:last-child:nth-child(odd){grid-column:1/-1}}
-@media (max-width:600px){.slide{min-height:560px}.slide::after{background:rgba(16,35,26,.66)}.slide .bg{object-position:75% 58%}.slide .wrap{padding-top:44px;padding-bottom:100px}.dot{width:26px}.minis .wrap{gap:12px}.mini img{height:90px}.mini{font-size:.92rem}.mini span{padding:12px}}
+@media (max-width:600px){.minis .wrap{gap:12px}.mini img{height:90px}.mini{font-size:.92rem}.mini span{padding:12px}}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
 .slide .bg-work-with-us{width:135%;max-width:none;object-position:left 60%}
 .way{display:flex;flex-direction:column;align-items:flex-start}
 .way h2{font-size:1.45rem}
 .way p:last-child{margin-top:auto;padding-top:6px}
 .small{font-size:.92rem;color:var(--muted)}
-@media (max-width:600px){.slide .bg-work-with-us{width:100%;object-position:48% 50%}}
 .page-hero .hero-mail{color:#fff;font-weight:700}
 .nav a{white-space:nowrap}
 .photo-note{position:absolute;right:16px;top:12px;z-index:1;margin:0;font-size:.8rem;color:#fff;background:rgba(16,35,26,.7);padding:3px 9px;border-radius:5px}
 .slide .bg-current-campaign{object-position:center 50%}
-@media (max-width:600px){.slide .bg-current-campaign{object-position:73% 50%}.photo-note{left:16px;right:auto;font-size:.72rem}}
+/* phones: photo on top, text and buttons below it */
+.slide picture{display:contents}
+@media (max-width:600px){
+.slide{flex-direction:column;align-items:stretch;min-height:0}
+.slide::after{display:none}
+.slide .bg,.slide .bg-work-with-us{position:static;flex:1 1 230px;height:230px;min-height:230px;width:100%}
+.slide .wrap{padding-top:22px;padding-bottom:78px;background:var(--deep)}
+.slide h1{font-size:2.05rem}.slide h2{font-size:1.9rem}
+.slide .sub{font-size:1.08rem;margin-bottom:1em}
+.slide .bg-welcome{object-position:50% 72%}
+.slide .bg-who-we-are{object-position:70% 50%}
+.slide .bg-what-we-stand-for{object-position:96% 50%}
+.slide .bg-what-we-do{object-position:50% 60%}
+.slide .bg-current-campaign{object-position:50% 50%}
+.slide .bg-work-with-us{object-position:45% 60%}
+.hero-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.hero-links a{text-align:center;padding:.6em .4em;font-size:.95rem;border-width:1.5px}
+.hero-links a:last-child:nth-child(odd){grid-column:1/-1}
+.slider-ctl{bottom:16px}
+.dot{width:25px}
+.photo-note{position:static;order:1;border-radius:0;font-size:.7rem;padding:5px 24px;background:#0b1812}
+.slide .wrap{order:2;flex-grow:1}
+.slide .bg{flex-grow:9999}
+}
+@media (max-width:380px){.slide h2{font-size:1.65rem}.dot{width:20px}.dot::before{width:10px;height:10px}.ctl-btns button{padding:0 10px}}
