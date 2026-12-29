@@ -231,7 +231,7 @@ about = f"""
 <section class="block" id="who-we-are">
   <div class="wrap narrow">
     <h2>Who we are</h2>
-    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of neighbors from many backgrounds. We are engineers, data scientists, technologists, biologists, epidemiologists, economists, lawyers, policy experts, community organizers and concerned residents. Together, we know how the energy industry works and how decisions get made in Augusta, and we're giving our time to improve how Maine plans for its future.</p>
+    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of neighbors from many backgrounds. Guided by industry and policy experts, our team includes engineers, data scientists, technologists, biologists, epidemiologists, economists, lawyers, community organizers and concerned residents. Together, we're working with communities and with state and local officials to improve how Maine plans for its future.</p>
     <p>We support the investment Maine needs to grow. We bring independent analysis and local knowledge to the decisions that shape it, so the communities that live with Maine's infrastructure have a real voice in how it's planned.</p>
   </div>
 </section>
