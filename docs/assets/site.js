@@ -57,8 +57,8 @@
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); run(); }
     }, { passive: true });
-    var m = /^#slide([1-5])$/.exec(location.hash);
-    show(m ? m[1] - 1 : 0); run();
+    var m = /^#slide([1-9])$/.exec(location.hash);
+    show(m ? Math.min(m[1], slides.length) - 1 : 0); run();
   }
 
   var y = document.getElementById('year');

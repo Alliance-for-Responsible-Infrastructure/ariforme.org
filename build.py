@@ -20,6 +20,7 @@ EMAIL = "contact@ariforme.org"
 
 NAV = [("about.html", "About"), ("what-we-do.html", "What We Do"),
        ("campaigns.html", "Campaigns"), ("resources.html", "Resources"),
+       ("work-with-us.html", "Work With Us"),
        ("contact.html", "Contact")]
 
 
@@ -86,6 +87,8 @@ def page(slug, title, body, desc, pills=None):
           <li><a href="what-we-do.html">What We Do</a></li>
           <li><a href="campaigns.html">Campaigns</a></li>
           <li><a href="resources.html">Resources</a></li>
+          <li><a href="work-with-us.html">Work With Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
           <li><a href="donate.html">Donate</a></li>
         </ul>
       </div>
@@ -151,10 +154,13 @@ TILES = [
     ("current-campaign", "Current campaign", "CMP's Greater Portland Transmission Upgrades",
      "We're asking for an independent check on what Greater Portland really needs before any new high-voltage line is approved.",
      "See the campaign", "campaigns.html", "back-cove.jpg", "Back Cove and Portland from the air"),
+    ("work-with-us", "Work with us", "Let's build it right, together",
+     "Volunteer, partner with us, or tell us about a project you're concerned about.",
+     "Get involved", "work-with-us.html", "hands.jpg", "A group of people stacking their hands together"),
 ]
 page_links = "\n".join(f'<a href="{t[5]}">{t[1]}</a>' for t in TILES)
 slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(TILES) + 1}" aria-hidden="true" inert>
-  <img class="bg" src="assets/photos/{img}" alt="{alt}">
+  <img class="bg bg-{a}" src="assets/photos/{img}" alt="{alt}">
   <div class="wrap">
     <p class="kicker">{k}</p>
     <h2>{h}</h2>
@@ -205,7 +211,7 @@ home = f"""
   <div class="wrap narrow">
     <h2>Support the work</h2>
     <p>Neighbors put up the seed money and most of the volunteer hours. Your gift pays for the independent experts and counsel in our current campaign.</p>
-    <p><a class="btn btn-primary" href="donate.html">Donate</a> &nbsp; <a class="btn btn-ghost" href="contact.html#volunteer">Volunteer</a></p>
+    <p><a class="btn btn-primary" href="donate.html">Donate</a> &nbsp; <a class="btn btn-ghost" href="work-with-us.html#volunteer">Volunteer</a></p>
   </div>
 </section>
 """
@@ -256,7 +262,7 @@ about = f"""
     <h2>How we work</h2>
     <p><strong>Facts from the public record.</strong> Every figure we publish comes from a public source, usually the utility's own filings, and we link to it.</p>
     <p><strong>Through the public process.</strong> In the CMP case before the Maine Public Utilities Commission, the parties are the Landowner Intervenors, residents whose property and neighborhoods the line would affect. ARI coordinates their work. We also work with town councils and legislators, and we help residents file their own public comments.</p>
-    <p><strong>Volunteers first.</strong> ARI is run by neighbors who give their evenings and weekends. If you'd like to help, <a href="contact.html#volunteer">get in touch</a>.</p>
+    <p><strong>Volunteers first.</strong> ARI is run by neighbors who give their evenings and weekends. If you'd like to help, <a href="work-with-us.html#volunteer">get in touch</a>.</p>
   </div>
 </section>
 """
@@ -296,6 +302,13 @@ wwd = f"""
     <h2>Better ways to plan Maine's grid</h2>
     <p>We write and brief on how Maine plans its grid: independent review of need, fuller use of existing lines before building new ones, co-location along transportation corridors, and utility incentives that reward saving customers money. Op-eds in our series are written by members, in their own voices.</p>
     <p><a class="more" href="resources.html#reform-voices">Others working on reform &rarr;</a></p>
+  </div>
+</section>
+<section class="block band" id="work-with-us">
+  <div class="wrap narrow">
+    <h2>Work with us</h2>
+    <p>Volunteer, partner with us, or tell us about a project you're concerned about.</p>
+    <p><a class="btn btn-primary" href="work-with-us.html">Get involved &rarr;</a></p>
   </div>
 </section>
 """
@@ -528,30 +541,77 @@ page("resources.html", "Resources", resources,
             ("in-the-news", "In the news")])
 
 # ---------------------------------------------------------------- contact
-contact = f"""
+def mail(subject):
+    return f"mailto:{EMAIL}?subject={subject.replace(' ', '%20')}"
+
+
+work = f"""
 <section class="page-hero"><div class="wrap">
-  <h1>Contact</h1>
-  <p>Questions, ideas, or a hand to lend: we'd like to hear from you.</p>
+  <h1>Work with us</h1>
+  <p>Whether you have an hour to give, an organization behind you or a project you're worried about, we'd like to hear from you.</p>
 </div></section>
 
-<section class="block" id="email">
-  <div class="wrap narrow">
-    <h2>Email us</h2>
-    <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<section class="block alt" id="ways">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <div class="card way" id="volunteer">
+        <h2>Volunteer</h2>
+        <p>Help with research, writing, outreach or events, or speak up at a town council meeting. Every background is useful.</p>
+        <p><a class="btn btn-primary" href="{mail('Volunteering')}">Offer to help</a></p>
+      </div>
+      <div class="card way" id="partner">
+        <h2>Partner with us</h2>
+        <p>For nonprofits, towns, universities, businesses and funders who want Maine to plan its infrastructure better. Share research, co-host an event or support the work.</p>
+        <p><a class="btn btn-primary" href="{mail('Partnership')}">Start a conversation</a></p>
+      </div>
+      <div class="card way" id="project">
+        <h2>Concerned about a project?</h2>
+        <p>Tell us what's planned, where, and any dates you know. We'll share what we've learned about how the process works and where to look next.</p>
+        <p class="small">We're volunteers, so we can't take on every project or give legal advice.</p>
+        <p><a class="btn btn-primary" href="{mail('A project in my community')}">Tell us about it</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="block alt" id="volunteer">
+<section class="block" id="something-else">
   <div class="wrap narrow">
-    <h2>Volunteer</h2>
-    <p>Talk to your neighbors, come to a town council meeting, write a letter to the editor, or help with research and outreach. Write to <a href="mailto:{EMAIL}?subject=Volunteering">{EMAIL}</a> and tell us what you'd like to do.</p>
+    <h2>Something else?</h2>
+    <p>For press inquiries, speaking requests or anything else, <a href="contact.html">contact us</a>.</p>
+  </div>
+</section>
+"""
+page("work-with-us.html", "Work with us", work,
+     "Volunteer, partner with the Alliance for Responsible Infrastructure, or tell us about a project you're concerned about.")
+
+contact = f"""
+<section class="page-hero"><div class="wrap">
+  <h1>Contact us</h1>
+  <p>Email <a class="hero-mail" href="mailto:{EMAIL}">{EMAIL}</a> and we'll get you to the right person.</p>
+</div></section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="grid grid-2x2">
+      <div class="card way" id="press">
+        <h2>Press</h2>
+        <p>Interviews, background, maps and sources. Tell us your outlet and your deadline.</p>
+        <p><a class="btn btn-primary" href="{mail('Press inquiry')}">Send a press inquiry</a></p>
+      </div>
+      <div class="card way" id="email">
+        <h2>Everything else</h2>
+        <p>Questions, speaking requests, corrections or feedback.</p>
+        <p><a class="btn btn-primary" href="{mail('Question for ARI')}">Send us a note</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="block" id="press">
+<section class="block" id="volunteer">
   <div class="wrap narrow">
-    <h2>Press</h2>
-    <p>Reporters: write to <a href="mailto:{EMAIL}?subject=Press%20inquiry">{EMAIL}</a> and we'll connect you with the right person.</p>
+    <h2>Want to get involved?</h2>
+    <p>Volunteer, partner with us, or tell us about a project you're concerned about.</p>
+    <p><a class="btn btn-primary" href="work-with-us.html">Work with us &rarr;</a></p>
   </div>
 </section>
 
@@ -562,8 +622,7 @@ contact = f"""
   </div>
 </section>
 """
-page("contact.html", "Contact", contact, "Contact the Alliance for Responsible Infrastructure.",
-     pills=[("email", "Email"), ("volunteer", "Volunteer"), ("press", "Press"), ("follow", "Stay in the loop")])
+page("contact.html", "Contact", contact, "Contact the Alliance for Responsible Infrastructure: press inquiries and general questions.")
 
 # ---------------------------------------------------------------- donate
 donate = f"""
@@ -586,7 +645,7 @@ donate = f"""
     <ul>
       <li>Share the GoFundMe with a personal note. A short message from someone they know works best.</li>
       <li>Host a kitchen-table talk with a few neighbors; ARI can join to answer questions.</li>
-      <li><a href="contact.html#volunteer">Volunteer</a> your time.</li>
+      <li><a href="work-with-us.html#volunteer">Volunteer</a> your time.</li>
       <li>Questions about giving: <a href="mailto:{EMAIL}?subject=Donations">{EMAIL}</a>.</li>
     </ul>
   </div>
@@ -619,11 +678,12 @@ PHOTOS = [
     ("Back Cove aerial 2024", "Seasider53", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Back Cove aerial 2024.jpg"),
 ]
 from urllib.parse import quote
-credits = "\n".join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{quote(f.replace(" ", "_"))}">{t}</a> by {a}, <a href="{u}">{l}</a></li>' for t, a, l, u, f in PHOTOS)
+CC0 = '<li><a href="https://www.rawpixel.com/image/6031411/photo-image-desktop-wallpaper-public-domain-hand">Teamwork, hands close up</a> from rawpixel, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>'
+credits = CC0 + "\n" + "\n".join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{quote(f.replace(" ", "_"))}">{t}</a> by {a}, <a href="{u}">{l}</a></li>' for t, a, l, u, f in PHOTOS)
 page("photo-credits.html", "Photo credits", f"""
 <section class="page-hero"><div class="wrap"><h1>Photo credits</h1></div></section>
 <section class="block"><div class="wrap narrow">
-  <p>Photos are from Wikimedia Commons, resized and cropped. The photographers don't endorse ARI.</p>
+  <p>Photos are from Wikimedia Commons and rawpixel, resized and cropped. The photographers don't endorse ARI.</p>
   <ul>{credits}</ul>
 </div></section>""", "Credits and licenses for photos on ariforme.org.")
 
