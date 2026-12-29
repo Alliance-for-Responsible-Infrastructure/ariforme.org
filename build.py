@@ -117,7 +117,7 @@ PRINCIPLES = [
     ("Meet the real need with the right solution",
      "Maine needs reliable power at a price people can afford. Every project should start with an independently checked need, then a fair comparison of the ways to meet it."),
     ("Do the least harm",
-     "Co-locate utility assets with transportation corridors to avoid homes, schools and public spaces. Bury lines to protect people, property values and the environment. Independently assess alternative solutions before building new lines."),
+     "Co-locate utility assets with transportation corridors to avoid homes, schools and public spaces. Where lines must pass close to them, bury those stretches to protect people, property values and the environment. Independently assess alternative solutions first."),
     ("Protect what makes Maine, Maine",
      "Infrastructure should fit the places and close-knit communities people live here for, not run over them."),
     ("People deserve a real say",
