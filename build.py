@@ -98,7 +98,7 @@ def page(slug, title, body, desc, pills=None):
         {signup(dark=True)}
       </div>
     </div>
-    <p class="fine">&copy; <span id="year">2026</span> Alliance for Responsible Infrastructure &middot; Greater Portland, Maine</p>
+    <p class="fine">&copy; <span id="year">2026</span> Alliance for Responsible Infrastructure &middot; Greater Portland, Maine &middot; <a href="photo-credits.html">Photo credits</a></p>
   </div>
 </footer>
 <script src="assets/site.js"></script>
@@ -137,59 +137,43 @@ program_cards = "\n".join(
     f'<div class="card"><h3>{t}</h3><p>{d}</p><a class="more" href="what-we-do.html#{a}">More on {t.lower()} &rarr;</a></div>'
     for a, t, d in PROGRAMS)
 
+TILES = [
+    ("who-we-are", "Who we are", "Mainers with the expertise to help build it right",
+     "Neighbors from many backgrounds, giving our time to improve how Maine plans for its future.",
+     "Meet ARI", "about.html", "east-end.jpg", "Homes on Portland's East End, seen from the air"),
+    ("what-we-stand-for", "What we stand for", "The right solution, at a price people can afford",
+     "Five principles guide our work, from meeting the real need to rewarding better solutions.",
+     "Read our principles", "about.html#principles", "mackworth.jpg", "Mackworth Island and the Falmouth shore from the air"),
+    ("what-we-do", "What we do", "Advocacy, education and thought leadership",
+     "We work at the Public Utilities Commission, in town halls and in Augusta, and we help neighbors take part.",
+     "See our work", "what-we-do.html", "house-chamber.jpg", "The House chamber in the Maine State House, Augusta"),
+    ("current-campaign", "Current campaign", "CMP's Greater Portland Transmission Upgrades",
+     "We're asking for an independent check on what Greater Portland really needs before any new high-voltage line is approved.",
+     "See the campaign", "campaigns.html", "back-cove.jpg", "Back Cove and Portland from the air"),
+]
+tile_links = "\n".join(f'<a href="#{a}">{k}</a>' for a, k, *_ in TILES)
+tiles = "\n".join(f"""<section class="tile" id="{a}">
+  <div class="tile-photo"><img src="assets/photos/{img}" alt="{alt}" loading="lazy"></div>
+  <div class="tile-text">
+    <p class="kicker">{k}</p>
+    <h2>{h}</h2>
+    <p>{t}</p>
+    <p><a class="btn btn-primary" href="{url}">{b} &rarr;</a></p>
+  </div>
+</section>""" for a, k, h, t, b, url, img, alt in TILES)
+
 home = f"""
-<section class="hero">
+<section class="hero hero-photo">
   <div class="wrap">
     <h1>Working toward real progress for all of Maine</h1>
     <p class="sub">The way we plan and pay for infrastructure isn't working. We're helping build a better one.</p>
-    <p class="lede">The Alliance for Responsible Infrastructure stands for responsible, sustainable investment in the infrastructure Maine needs to grow, balanced with protecting the communities, landscapes and quality of life that make Maine, Maine.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#what-we-do">See what we do</a>
-      <a class="btn btn-ghost" href="donate.html">Donate</a>
-    </div>
+    <nav class="hero-links" aria-label="On this page">
+{tile_links}
+    </nav>
   </div>
 </section>
 
-<section class="block" id="who-we-are">
-  <div class="wrap narrow">
-    <p class="kicker">Who we are</p>
-    <h2>Mainers with the expertise to help build it right</h2>
-    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of neighbors from many backgrounds. We are engineers, data scientists, technologists, biologists, epidemiologists, economists, lawyers, policy experts, community organizers and concerned residents. Together, we know how the energy industry works and how decisions get made in Augusta, and we're giving our time to improve how Maine plans for its future.</p>
-    <p>We support the investment Maine needs to grow. We bring independent analysis and local knowledge to the decisions that shape it, so the communities that live with Maine's infrastructure have a real voice in how it's planned.</p>
-    <p><a class="more" href="about.html">More about ARI &rarr;</a></p>
-  </div>
-</section>
-
-<section class="block alt" id="what-we-stand-for">
-  <div class="wrap">
-    <p class="kicker">Our principles</p>
-    <h2>What we stand for</h2>
-    <div class="grid grid-2x2">
-{principles_cards}
-    </div>
-  </div>
-</section>
-
-<section class="block" id="what-we-do">
-  <div class="wrap">
-    <p class="kicker">What we do</p>
-    <h2>Advocacy, education and thought leadership</h2>
-    <div class="grid grid-3">
-{program_cards}
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="current-campaign">
-  <div class="wrap">
-    <div class="campaign">
-      <p class="kicker">Current campaign</p>
-      <h2>CMP's Greater Portland Transmission Upgrades</h2>
-      <p>CMP proposes a new 115 kV line whose route would do lasting damage to neighborhoods, the Falmouth school campus and conserved land. We're asking for an independent check on what Greater Portland really needs. If a need is established, we want the right solution worked out together, along existing highway and rail corridors rather than through neighborhoods.</p>
-      <p><a class="btn btn-primary" href="{CAMPAIGN}">Visit stopthecmpline.com &rarr;</a></p>
-    </div>
-  </div>
-</section>
+{tiles}
 
 <section class="block" id="stay-informed">
   <div class="wrap narrow">
@@ -218,7 +202,15 @@ about = f"""
   <p>A volunteer coalition of Greater Portland neighbors working for infrastructure that fits Maine.</p>
 </div></section>
 
-<section class="block" id="mission">
+<section class="block" id="who-we-are">
+  <div class="wrap narrow">
+    <h2>Who we are</h2>
+    <p>The Alliance for Responsible Infrastructure (ARI) is a volunteer coalition of neighbors from many backgrounds. We are engineers, data scientists, technologists, biologists, epidemiologists, economists, lawyers, policy experts, community organizers and concerned residents. Together, we know how the energy industry works and how decisions get made in Augusta, and we're giving our time to improve how Maine plans for its future.</p>
+    <p>We support the investment Maine needs to grow. We bring independent analysis and local knowledge to the decisions that shape it, so the communities that live with Maine's infrastructure have a real voice in how it's planned.</p>
+  </div>
+</section>
+
+<section class="block alt" id="mission">
   <div class="wrap narrow">
     <h2>What ARI is for</h2>
     <p>ARI stands for responsible, sustainable investment in the infrastructure Maine needs to grow, balanced with protecting and preserving the communities, landscapes and quality of life that make Maine, Maine.</p>
@@ -227,7 +219,7 @@ about = f"""
   </div>
 </section>
 
-<section class="block alt" id="principles">
+<section class="block" id="principles">
   <div class="wrap">
     <h2>What we stand for</h2>
     <div class="grid grid-2x2">
@@ -236,14 +228,14 @@ about = f"""
   </div>
 </section>
 
-<section class="block" id="how-ari-started">
+<section class="block alt" id="how-ari-started">
   <div class="wrap narrow">
     <h2>How ARI started</h2>
     <p>ARI began when neighbors in Portland, Falmouth and Cumberland learned that CMP planned a new high-voltage line through their communities, most of them from neighbors going door to door rather than from CMP. We're building ARI to last beyond any one project.</p>
   </div>
 </section>
 
-<section class="block alt" id="how-we-work">
+<section class="block" id="how-we-work">
   <div class="wrap narrow">
     <h2>How we work</h2>
     <p><strong>Facts from the public record.</strong> Every figure we publish comes from a public source, usually the utility's own filings, and we link to it.</p>
@@ -254,7 +246,7 @@ about = f"""
 """
 page("about.html", "About", about,
      "About the Alliance for Responsible Infrastructure, a volunteer coalition of Greater Portland neighbors.",
-     pills=[("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
+     pills=[("who-we-are", "Who we are"), ("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
 
 # ---------------------------------------------------------------- what we do
 wwd = f"""
@@ -586,6 +578,22 @@ donate = f"""
 """
 page("donate.html", "Donate", donate, "Support the Alliance for Responsible Infrastructure.",
      pills=[("give", "Give"), ("other-ways", "Other ways to help")])
+
+PHOTOS = [
+    ("Portland, Maine, aerial photograph", "acediscovery", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Portland, Maine, aerial photograph.jpg"),
+    ("Portland East End Aerial", "formulanone", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "Portland East End Aerial (49244836638).jpg"),
+    ("Martin Point, Mackworth Point and Mackworth Island", "Seasider53", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Martin Point, Mackworth Point and Mackworth Island.jpg"),
+    ("House of Representatives Chamber, Maine State House", "w_lemay", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "House of Representatives Chamber, Maine State House, State Street and Capitol Street, Augusta, ME - 54366225842.jpg"),
+    ("Back Cove aerial 2024", "Seasider53", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Back Cove aerial 2024.jpg"),
+]
+from urllib.parse import quote
+credits = "\n".join(f'<li><a href="https://commons.wikimedia.org/wiki/File:{quote(f.replace(" ", "_"))}">{t}</a> by {a}, <a href="{u}">{l}</a></li>' for t, a, l, u, f in PHOTOS)
+page("photo-credits.html", "Photo credits", f"""
+<section class="page-hero"><div class="wrap"><h1>Photo credits</h1></div></section>
+<section class="block"><div class="wrap narrow">
+  <p>Photos are from Wikimedia Commons, resized and cropped. The photographers don't endorse ARI.</p>
+  <ul>{credits}</ul>
+</div></section>""", "Credits and licenses for photos on ariforme.org.")
 
 (OUT / ".nojekyll").write_text("")
 (OUT / "CNAME").write_text("ariforme.org\n")  # custom domain for GitHub Pages

@@ -109,3 +109,19 @@ section.block.alt{background:var(--cream)}
 @media (max-width:720px){.grid-2x2{grid-template-columns:1fr}}
 .grid-2x2>.principle:last-child:nth-child(odd){grid-column:1/-1}
 .hero h1{text-wrap:balance}
+
+/* photo home page */
+.hero-photo{background:linear-gradient(90deg,rgba(16,35,26,.84) 0%,rgba(16,35,26,.66) 45%,rgba(16,35,26,.12) 100%),url(photos/casco-bay.jpg) center 58%/cover;padding:120px 0 110px}
+.hero-photo .sub{max-width:25em;color:#c4ecd3}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-links a{font-family:var(--disp);font-weight:700;color:#fff;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:.6em 1.3em;line-height:1.2}
+.hero-links a:hover{background:#fff;color:var(--pine)}
+.tile{display:grid;grid-template-columns:1fr 1fr;min-height:440px;background:#fff}
+.tile:nth-of-type(odd){background:var(--cream)}
+.tile:nth-of-type(odd) .tile-photo{order:2}
+.tile-photo img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tile-photo{position:relative;min-height:260px}
+.tile-text{align-self:center;padding:56px;max-width:600px}
+.tile:nth-of-type(odd) .tile-text{justify-self:end}
+.site-footer .fine a{color:inherit}
+@media (max-width:760px){.hero-photo{background:linear-gradient(rgba(16,35,26,.68),rgba(16,35,26,.6)),url(photos/casco-bay.jpg) 80% 58%/cover}.tile{grid-template-columns:1fr;min-height:0}.tile:nth-of-type(odd) .tile-photo{order:0}.tile-text{padding:32px 24px 44px}.hero-photo{padding:72px 0 64px}}
