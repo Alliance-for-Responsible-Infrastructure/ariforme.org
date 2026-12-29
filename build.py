@@ -213,7 +213,7 @@ home = f"""
 <section class="block band" id="support">
   <div class="wrap narrow">
     <h2>Support the work</h2>
-    <p>Neighbors put up the seed money and most of the volunteer hours. Your gift pays for the independent experts and counsel in our current campaign.</p>
+    <p>ARI is run entirely by volunteers. Donations go toward the independent experts and legal counsel who support active cases, and toward our mission.</p>
     <p><a class="btn btn-primary" href="donate.html">Donate</a> &nbsp; <a class="btn btn-ghost" href="work-with-us.html#volunteer">Volunteer</a></p>
   </div>
 </section>
