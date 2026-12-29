@@ -631,7 +631,7 @@ page("contact.html", "Contact", contact, "Contact the Alliance for Responsible I
 donate = f"""
 <section class="page-hero"><div class="wrap">
   <h1>Donate</h1>
-  <p>Help Maine communities get a real say in what gets built.</p>
+  <p>Help make sure Maine gets the right solutions and its communities are protected.</p>
 </div></section>
 
 <section class="block" id="give">
