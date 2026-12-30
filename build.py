@@ -249,6 +249,8 @@ def wheel_icon():
             + defs + "".join(arrows) + hub(160) + "</svg>")
 
 
+principles_short = "\n".join(
+    f'<li style="--c:{color}"><a href="principles.html#{pid}">{t}</a></li>' for (pid, color, _), (t, _) in zip(WHEEL_PARTS, PRINCIPLES))
 (OUT / "assets/photos/principles-wheel-small.svg").write_text(wheel_icon(), encoding="utf-8")
 
 # ---------------------------------------------------------------- home
@@ -370,32 +372,28 @@ about = f"""
 
 <section class="block alt" id="mission">
   <div class="wrap narrow">
-    <h2>What ARI is for</h2>
+    <h2>What ARI stands for</h2>
     <p>ARI stands for responsible, sustainable investment in the infrastructure Maine needs to grow, balanced with protecting and preserving the communities, landscapes and quality of life that make Maine, Maine.</p>
     <p>We are for building what Maine needs. We are for getting it right: the real need, independently checked, met in the way that does the least harm. We support electrification and sustainability, and we believe Maine can meet those goals responsibly.</p>
-    <p>Our first campaign, on CMP's proposed Greater Portland line, is a clear example of why that balance matters. It is not the whole story.</p>
-  </div>
-</section>
-
-<section class="block" id="principles">
-  <div class="wrap narrow">
-    <h2>What we stand for</h2>
-    <p>Meet the real need with the right solution. Do the least harm. Protect what makes Maine, Maine. People deserve a real say. Reward better solutions.</p>
+    <p id="principles">Five principles guide our work:</p>
+    <ul class="plist">
+{principles_short}
+    </ul>
     <p><a class="btn btn-primary" href="principles.html">Read our principles &rarr;</a></p>
   </div>
 </section>
 
-<section class="block alt" id="how-ari-started">
+<section class="block" id="how-ari-started">
   <div class="wrap narrow">
     <h2>How ARI started</h2>
     <p>ARI began when neighbors in Portland, Falmouth and Cumberland learned that CMP planned a new high-voltage line through their communities, most of them from neighbors going door to door rather than from CMP. We're building ARI to last beyond any one project.</p>
   </div>
 </section>
 
-<section class="block" id="how-we-work">
+<section class="block alt" id="how-we-work">
   <div class="wrap narrow">
     <h2>How we work</h2>
-    <p><strong>Facts from the public record.</strong> Every figure we publish comes from a public source, usually the utility's own filings, and we link to it.</p>
+    <p><strong>Facts from the public record.</strong> Our figures come from public sources, usually the utility's own filings, or from our own analysis of public data. We cite our sources and label our estimates.</p>
     <p><strong>Through the public process.</strong> In the CMP case before the Maine Public Utilities Commission, the parties are the Landowner Intervenors, residents whose property and neighborhoods the line would affect. ARI coordinates their work. We also work with town councils and legislators, and we help residents file their own public comments.</p>
     <p><strong>Volunteers first.</strong> ARI is run by neighbors who give their evenings and weekends. If you'd like to help, <a href="work-with-us.html#volunteer">get in touch</a>.</p>
   </div>
@@ -403,7 +401,7 @@ about = f"""
 """
 page("about.html", "About", about,
      "About the Alliance for Responsible Infrastructure, a volunteer coalition of neighbors from many backgrounds.",
-     pills=[("who-we-are", "Who we are"), ("mission", "What ARI is for"), ("principles", "What we stand for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
+     pills=[("who-we-are", "Who we are"), ("mission", "What ARI stands for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
 
 # ---------------------------------------------------------------- what we do
 wwd = f"""
@@ -426,7 +424,7 @@ wwd = f"""
   <div class="wrap narrow">
     <p class="kicker">Education</p>
     <h2>Helping neighbors understand and take part</h2>
-    <p>We help neighbors understand what's proposed and how to take part: maps and impact analysis built from public data, plain-language handouts, a guide to filing a public comment, and kitchen-table talks. Every figure we publish comes from the public record, with its source.</p>
+    <p>We help neighbors understand what's proposed and how to take part: maps and impact analysis built from public data, plain-language handouts, a guide to filing a public comment, and kitchen-table talks. Our figures come from the public record or our own analysis of public data, with sources.</p>
     <p><a class="more" href="resources.html#have-your-say">How to have your say &rarr;</a></p>
   </div>
 </section>

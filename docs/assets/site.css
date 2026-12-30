@@ -228,3 +228,8 @@ section.block.alt{background:var(--cream)}
 .pwheel{grid-template-columns:1fr;gap:28px}.pwheel-art{max-width:440px;width:100%;margin:0 auto}}
 @media (max-width:600px){.slide-wheel .wheel{position:static;width:300px;height:300px;margin:18px auto 0;flex:none}.slide-wheel .wrap{background:none}.slide-wheel h2,.slide-wheel .sub{max-width:none}}
 @media (prefers-reduced-motion:reduce){.wheel a,.wheel a .i{transition:none}}
+/* short list of principles on About, same colors as the wheel */
+.plist{list-style:none;margin:0 0 1.5em;padding:0}
+.plist li{border-left:6px solid var(--c);padding:3px 0 3px 14px;margin:0 0 8px}
+.plist a{color:var(--pine);font-family:var(--disp);font-weight:700;text-decoration:none}
+.plist a:hover,.plist a:focus-visible{text-decoration:underline}
