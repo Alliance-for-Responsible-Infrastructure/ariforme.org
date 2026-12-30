@@ -9,6 +9,8 @@ check (section 9) on any change.
 PREVIEW = True adds a "preview" banner and keeps search engines out. It has been False
 since launch (Dec 28, 2026).
 """
+import base64
+import math
 import json
 from html import escape
 from pathlib import Path
@@ -186,9 +188,73 @@ PROGRAMS = [
      "We write and brief on how Maine plans its grid, so the next project starts from the right question."),
 ]
 
+# Principles wheel. One entry per principle, same order as PRINCIPLES: (id, color, short label lines).
+# Used on the home page slide (links to principles.html) and on principles.html (opens the matching text).
+WHEEL_PARTS = [
+    ("real-need", "#F2C263", ["Need drives", "the solution"]),
+    ("least-harm", "#8FCDA8", ["Do the", "least harm"]),
+    ("protect-maine", "#8ABEDD", ["Protect", "Maine"]),
+    ("real-say", "#F09A78", ["Engage", "communities"]),
+    ("better-solutions", "#C6B3E3", ["Reward", "better", "solutions"]),
+]
+
+
+MARK_W, MARK_H = 243, 89
+# The "ARI" from the logo, inlined so it also shows inside the small card image.
+ARI_MARK = "data:image/png;base64," + base64.b64encode((OUT / "assets/ari-mark.png").read_bytes()).decode()
+
+
+def wheel_art(uid, gap, line):
+    """Five arrows: a colored outline (class o) and a white inside (class i), with even gaps. Returns (defs, [svg per arrow])."""
+    c, ro, ri, tip = 260, 250, 116, 11
+    rm = (ro + ri) / 2
+
+    def pt(r, a):
+        a = math.radians(a)
+        return f"{c + r * math.sin(a):.1f},{c - r * math.cos(a):.1f}"
+    defs, arrows = "", []
+    for i, (_, color, _) in enumerate(WHEEL_PARTS):
+        a0, a1 = i * 72 - 36 - tip / 2, i * 72 + 36 - tip / 2
+        d = (f"M{pt(ro, a0)}A{ro},{ro} 0 0 1 {pt(ro, a1)}L{pt(rm, a1 + tip)}L{pt(ri, a1)}"
+             f"A{ri},{ri} 0 0 0 {pt(ri, a0)}L{pt(rm, a0 + tip)}Z")
+        for k, w in (("o", gap), ("i", gap + 2 * line)):
+            defs += (f'<mask id="{uid}{k}{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="520">'
+                     f'<path d="{d}" fill="#fff" stroke="#000" stroke-width="{w}"/></mask>')
+        arrows.append(f'<path class="o" d="{d}" fill="{color}" mask="url(#{uid}o{i})"/>'
+                      f'<path class="i" d="{d}" fill="#fff" mask="url(#{uid}i{i})"/>')
+    return f"<defs>{defs}</defs>", arrows
+
+
+def hub(w):
+    h = w * MARK_H / MARK_W
+    return f'<image href="{ARI_MARK}" x="{260 - w / 2}" y="{260 - h / 2:.1f}" width="{w}" height="{h:.1f}"/>'
+
+
+def wheel(uid, prefix=""):
+    defs, arrows = wheel_art(uid, 8, 7)
+    nudge = [(0, 0), (2, -3), (2, 0), (11, -5), (0, 0)]
+    parts = ""
+    for i, ((pid, color, lines), art, (title, _)) in enumerate(zip(WHEEL_PARTS, arrows, PRINCIPLES)):
+        a = math.radians(i * 72 + 3)
+        x, y = 260 + 185 * math.sin(a) + nudge[i][0], 260 - 185 * math.cos(a) + nudge[i][1] - (len(lines) - 1) * 12 + 7
+        text = "".join(f'<text x="{x:.1f}" y="{y + k * 24:.1f}">{s}</text>' for k, s in enumerate(lines))
+        parts += f'<a href="{prefix}#{pid}" data-principle="{pid}" aria-label="{title}">{art}{text}</a>'
+    return (f'<svg class="wheel" viewBox="0 0 520 520" role="group" aria-label="ARI\'s five principles, each leading to the next">'
+            f"{defs}{parts}{hub(138)}</svg>")
+
+
+def wheel_icon():
+    defs, arrows = wheel_art("w", 18, 22)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520">'
+            + defs + "".join(arrows) + hub(160) + "</svg>")
+
+
+(OUT / "assets/photos/principles-wheel-small.svg").write_text(wheel_icon(), encoding="utf-8")
+
 # ---------------------------------------------------------------- home
-principles_cards = "\n".join(
-    f'<div class="principle"><h3>{t}</h3><p>{d}</p></div>' for t, d in PRINCIPLES)
+principles_list = "\n".join(
+    f'<details class="pdetail" name="principle" id="{pid}" style="--c:{color}"{" open" if n == 0 else ""}><summary><h2>{t}</h2></summary><p>{d}</p></details>'
+    for n, ((pid, color, _), (t, d)) in enumerate(zip(WHEEL_PARTS, PRINCIPLES)))
 program_cards = "\n".join(
     f'<div class="card"><h3>{t}</h3><p>{d}</p><a class="more" href="what-we-do.html#{a}">More on {t.lower()} &rarr;</a></div>'
     for a, t, d in PROGRAMS)
@@ -196,10 +262,10 @@ program_cards = "\n".join(
 TILES = [
     ("who-we-are", "Who we are", "Mainers with the expertise to help build it right",
      "Neighbors from many backgrounds, giving our time to improve how Maine plans for its future.",
-     "Meet ARI", "about.html", "east-end.jpg", "Homes on Portland's East End, seen from the air"),
+     "Meet ARI", "about.html", "mackworth.jpg", "Mackworth Island and the Falmouth shore from the air"),
     ("what-we-stand-for", "What we stand for", "The right solution, at a price people can afford",
      "Five principles guide our work, from meeting the real need to rewarding better solutions.",
-     "Read our principles", "principles.html", "mackworth.jpg", "Mackworth Island and the Falmouth shore from the air"),
+     "Read our principles", "principles.html", "principles-wheel.svg", ""),
     ("what-we-do", "What we do", "Advocacy, education and thought leadership",
      "We work at the Public Utilities Commission, in town halls and in Augusta, and we help neighbors take part.",
      "See our work", "what-we-do.html", "house-chamber.jpg", "The House chamber in the Maine State House, Augusta"),
@@ -214,8 +280,8 @@ page_links = "\n".join(f'<a href="{t[5]}">{t[1]}</a>' for t in TILES)
 # On phones the campaign slide uses a closer crop of the route map.
 PHONE_PHOTO = '<source media="(max-width:600px)" srcset="assets/photos/route-phone.jpg">'
 MAP_NOTE = '\n  <p class="photo-note">CMP\'s proposed route, illustrative. Imagery &copy; Esri, Maxar, Earthstar Geographics</p>'
-slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(TILES) + 1}" aria-hidden="true" inert>
-  <picture>{PHONE_PHOTO if a == "current-campaign" else ""}<img class="bg bg-{a}" src="assets/photos/{img}" alt="{alt}"></picture>
+slides = "\n".join(f"""<article class="slide{" slide-wheel" if a == "what-we-stand-for" else ""}" role="group" aria-roledescription="slide" aria-label="{n} of {len(TILES) + 1}" aria-hidden="true" inert>
+  {wheel("wh", "principles.html") if a == "what-we-stand-for" else f'<picture>{PHONE_PHOTO if a == "current-campaign" else ""}<img class="bg bg-{a}" src="assets/photos/{img}" alt="{alt}"></picture>'}
   <div class="wrap">
     <p class="kicker">{k}</p>
     <h2>{h}</h2>
@@ -224,7 +290,7 @@ slides = "\n".join(f"""<article class="slide" role="group" aria-roledescription=
   </div>{MAP_NOTE if a == "current-campaign" else ""}
 </article>""" for n, (a, k, h, t, b, url, img, alt) in enumerate(TILES, 2))
 cards = "\n".join(f"""<a class="mini" href="{url}">
-  <img src="assets/photos/{img.replace('.jpg', '-small.jpg')}" alt="" loading="lazy">
+  <img src="assets/photos/{img.replace('.jpg', '-small.jpg').replace('.svg', '-small.svg')}" alt="" loading="lazy">
   <span><b>{k}</b>{h}</span>
 </a>""" for a, k, h, t, b, url, img, alt in TILES)
 dots = "".join(f'<button type="button" class="dot" aria-label="Show slide {n}: {k}"></button>'
@@ -735,8 +801,11 @@ page("principles.html", "What we stand for", f"""
   <p>Five principles guide our work on Maine's infrastructure.</p>
 </div></section>
 <section class="block alt" id="principles"><div class="wrap">
-  <div class="grid grid-2x2">
-{principles_cards}
+  <div class="pwheel">
+    <div class="pwheel-art">{wheel("wp")}</div>
+    <div class="pwheel-list">
+{principles_list}
+    </div>
   </div>
 </div></section>
 <section class="block"><div class="wrap narrow">

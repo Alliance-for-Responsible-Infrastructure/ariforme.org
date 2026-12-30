@@ -165,8 +165,7 @@ section.block.alt{background:var(--cream)}
 .slide h1{font-size:2.05rem}.slide h2{font-size:1.9rem}
 .slide .sub{font-size:1.08rem;margin-bottom:1em}
 .slide .bg-welcome{object-position:50% 72%}
-.slide .bg-who-we-are{object-position:70% 50%}
-.slide .bg-what-we-stand-for{object-position:96% 50%}
+.slide .bg-who-we-are{object-position:96% 50%}
 .slide .bg-what-we-do{object-position:50% 60%}
 .slide .bg-current-campaign{object-position:50% 50%}
 .slide .bg-work-with-us{object-position:45% 60%}
@@ -191,3 +190,41 @@ section.block.alt{background:var(--cream)}
 .feature strong{display:block;font-family:var(--disp);font-size:1.05rem;line-height:1.3;margin:.25em 0 .4em}
 .feature:hover,.feature:focus-visible{border-color:var(--rust)}
 @media (max-width:900px){.featured,.home-feature .featured{grid-template-columns:1fr;gap:28px}}
+
+/* principles wheel: home slide and principles page share the art and colors (WHEEL_PARTS in build.py) */
+.wheel{font-family:var(--disp);overflow:visible}
+.wheel text{text-anchor:middle;font-size:19.5px;font-weight:700;fill:var(--deep);pointer-events:none}
+.wheel a{outline:0}
+.wheel a .i{transition:opacity .2s}
+.wheel a:hover .i{opacity:.55}
+.wheel a{transform-origin:260px 260px;transition:transform .2s}
+.wheel a:hover,.wheel a:focus-visible{transform:scale(1.03)}
+.wheel a:focus-visible .i{opacity:.55}
+.wheel a:hover text,.wheel a:focus-visible text{text-decoration:underline}
+.slide-wheel{background:#fff}
+.slide-wheel h2{color:var(--pine)}.slide-wheel .sub{color:var(--green)}.slide-wheel .kicker{color:var(--rust)}
+.slider:has(.slide-wheel.on) .dot::before{border-color:var(--pine)}
+.slider:has(.slide-wheel.on) .dot[aria-current="true"]::before{background:var(--pine)}
+.slider:has(.slide-wheel.on) .ctl-btns button{background:#fff;color:var(--pine);border-color:var(--pine)}
+.slider:has(.slide-wheel.on) .ctl-btns button:hover{background:var(--pine);color:#fff}
+.slider:has(.slide-wheel.on) :focus-visible{outline-color:var(--green)}
+.slide-wheel::after{display:none}
+.slide-wheel .wheel{position:absolute;z-index:2;width:480px;height:480px;top:40px;left:calc(50% + 540px - 24px - 480px)}
+.slide-wheel h2,.slide-wheel .sub{max-width:min(520px,calc(100% - 500px))}
+.mini img[src$=".svg"]{object-fit:contain;background:#fff;border-bottom:1px solid var(--line);padding:6px 0}
+.pwheel{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:48px;align-items:start}
+.pwheel .wheel{display:block;width:100%;height:auto}
+.pwheel.js .wheel a.on .i{opacity:0}
+.pdetail{background:#fff;border:1px solid var(--line);border-left:10px solid var(--c);border-radius:10px;margin-bottom:12px;scroll-margin-top:100px}
+.pdetail summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;list-style:none}
+.pdetail summary::-webkit-details-marker{display:none}
+.pdetail summary::after{content:"+";font:700 1.6rem/1 var(--disp);color:var(--green)}
+.pdetail[open] summary::after{content:"\2212"}
+.pdetail h2{font-size:1.2rem;margin:0}
+.pdetail p{margin:0;padding:0 20px 20px}
+.pdetail summary:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
+@media (max-width:1100px){.slide-wheel .wheel{left:auto;right:24px}}
+@media (max-width:900px){.slide-wheel .wheel{width:320px;height:320px;top:110px}.slide-wheel h2,.slide-wheel .sub{max-width:calc(100% - 335px)}
+.pwheel{grid-template-columns:1fr;gap:28px}.pwheel-art{max-width:440px;width:100%;margin:0 auto}}
+@media (max-width:600px){.slide-wheel .wheel{position:static;width:300px;height:300px;margin:18px auto 0;flex:none}.slide-wheel .wrap{background:none}.slide-wheel h2,.slide-wheel .sub{max-width:none}}
+@media (prefers-reduced-motion:reduce){.wheel a,.wheel a .i{transition:none}}
