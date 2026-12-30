@@ -383,14 +383,7 @@ about = f"""
   </div>
 </section>
 
-<section class="block" id="how-ari-started">
-  <div class="wrap narrow">
-    <h2>How ARI started</h2>
-    <p>ARI began when neighbors in Portland, Falmouth and Cumberland learned that CMP planned a new high-voltage line through their communities, most of them from neighbors going door to door rather than from CMP. We're building ARI to last beyond any one project.</p>
-  </div>
-</section>
-
-<section class="block alt" id="how-we-work">
+<section class="block" id="how-we-work">
   <div class="wrap narrow">
     <h2>How we work</h2>
     <p><strong>Facts from the public record.</strong> Our figures come from public sources, usually the utility's own filings, or from our own analysis of public data. We cite our sources and label our estimates.</p>
@@ -401,7 +394,7 @@ about = f"""
 """
 page("about.html", "About", about,
      "About the Alliance for Responsible Infrastructure, a volunteer coalition of neighbors from many backgrounds.",
-     pills=[("who-we-are", "Who we are"), ("mission", "What ARI stands for"), ("how-ari-started", "How ARI started"), ("how-we-work", "How we work")])
+     pills=[("who-we-are", "Who we are"), ("mission", "What ARI stands for"), ("how-we-work", "How we work")])
 
 # ---------------------------------------------------------------- what we do
 wwd = f"""
