@@ -180,3 +180,14 @@ section.block.alt{background:var(--cream)}
 .slide .bg{flex-grow:9999}
 }
 @media (max-width:380px){.slide h2{font-size:1.65rem}.dot{width:20px}.dot::before{width:10px;height:10px}.ctl-btns button{padding:0 10px}}
+
+/* Featured thought leadership tile */
+.featured{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.home-feature .featured{grid-template-columns:1fr 1.1fr}
+.feature{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 6px 22px rgba(16,35,26,.12)}
+.feature img{display:block;width:100%;height:auto}
+.feature span{display:block;padding:16px 20px;font-size:.95rem}
+.feature b{display:block;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--rust)}
+.feature strong{display:block;font-family:var(--disp);font-size:1.05rem;line-height:1.3;margin:.25em 0 .4em}
+.feature:hover,.feature:focus-visible{border-color:var(--rust)}
+@media (max-width:900px){.featured,.home-feature .featured{grid-template-columns:1fr;gap:28px}}

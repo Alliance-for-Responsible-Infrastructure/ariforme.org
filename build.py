@@ -253,6 +253,20 @@ home = f"""
 {cards}
 </div></section>
 
+<section class="block home-feature" id="featured">
+  <div class="wrap featured">
+    <a class="feature" href="files/better-way-maine-grid.pdf" target="_blank" rel="noopener">
+      <img src="assets/photos/deck-better-way.jpg" alt="Cover slide: A better way to plan and pay for Maine's grid" loading="lazy">
+    </a>
+    <div>
+      <p class="kicker">Featured thought leadership</p>
+      <h2>A better way to plan and pay for Maine's grid</h2>
+      <p>How Maine can meet real needs, protect communities and reward savings.</p>
+      <p><a class="btn btn-primary" href="files/better-way-maine-grid.pdf" aria-label="Read more: A better way to plan and pay for Maine's grid (PDF, opens in a new tab)" target="_blank" rel="noopener">Read more &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="stay-informed">
   <div class="wrap narrow">
     <p class="kicker">Stay informed</p>
@@ -352,11 +366,17 @@ wwd = f"""
 </section>
 
 <section class="block" id="thought-leadership">
-  <div class="wrap narrow">
+  <div class="wrap featured">
+    <div>
     <p class="kicker">Thought leadership</p>
     <h2>Better ways to plan Maine's grid</h2>
     <p>We write and brief on how Maine plans its grid: independent review of need, fuller use of existing lines before building new ones, co-location along transportation corridors, and utility incentives that reward saving customers money. Op-eds in our series are written by members, in their own voices.</p>
     <p><a class="more" href="resources.html#reform-voices">Others working on reform &rarr;</a></p>
+    </div>
+    <a class="feature" href="files/better-way-maine-grid.pdf" target="_blank" rel="noopener">
+      <img src="assets/photos/deck-better-way.jpg" alt="Cover slide: A better way to plan and pay for Maine's grid" loading="lazy">
+      <span><b>Featured</b><strong>A better way to plan and pay for Maine's grid</strong>Read more &rarr;</span>
+    </a>
   </div>
 </section>
 <section class="block band" id="work-with-us">
