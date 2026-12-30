@@ -9,6 +9,8 @@ check (section 9) on any change.
 PREVIEW = True adds a "preview" banner and keeps search engines out. It has been False
 since launch (Dec 28, 2026).
 """
+import json
+from html import escape
 from pathlib import Path
 
 PREVIEW = False
@@ -17,6 +19,42 @@ OUT = Path(__file__).parent / "docs"
 GOFUNDME = "https://www.gofundme.com/f/fund-cmp-corridor-intervenors"
 CAMPAIGN = "https://stopthecmpline.com"
 EMAIL = "contact@ariforme.org"
+
+SITE = "https://ariforme.org"
+# Search titles and descriptions (approved Dec 29, 2026). Pages not listed use their own.
+SEO = {
+    "index.html": ('Alliance for Responsible Infrastructure | Maine',
+        'A volunteer coalition working toward real progress for all of Maine: energy infrastructure that meets the real need, does the least harm and gives people a say.'),
+    "about.html": ('About ARI | Alliance for Responsible Infrastructure, Maine',
+        'Meet the volunteer coalition of Maine neighbors, guided by industry and policy experts, working to improve how Maine plans for its future.'),
+    "principles.html": ('Our Principles for Responsible Infrastructure in Maine',
+        'Five principles: meet the real need, do the least harm, protect what makes Maine, Maine, give people a real say, and reward better solutions.'),
+    "what-we-do.html": ('Energy Advocacy and Education in Maine | ARI',
+        "How ARI works on Maine's energy infrastructure: advocacy at the Public Utilities Commission and in Augusta, public education and thought leadership."),
+    "campaigns.html": ("Campaigns: CMP's Greater Portland Transmission Line | ARI",
+        "ARI's current campaign calls for an independent review of CMP's proposed 115 kV transmission line in Greater Portland."),
+    "resources.html": ('Maine Energy and Transmission Resources | ARI',
+        'How to comment at the Maine PUC, plus key utility cases, agencies, groups and news on transmission and grid planning in Maine.'),
+    "work-with-us.html": ('Volunteer or Partner With ARI in Maine',
+        'Volunteer, partner with us, or tell us about an infrastructure project in Maine that concerns you.'),
+    "contact.html": ('Contact ARI | Press and General Inquiries',
+        'Contact the Alliance for Responsible Infrastructure in Maine for press inquiries and general questions.'),
+    "donate.html": ('Donate to the Alliance for Responsible Infrastructure',
+        'Help make sure Maine gets the right solutions and its communities are protected. ARI is run entirely by volunteers.'),
+}
+JSONLD = json.dumps({
+    "@context": "https://schema.org",
+    "@graph": [
+        {"@type": "Organization", "@id": SITE + "/#organization", "name": "Alliance for Responsible Infrastructure",
+         "alternateName": "ARI", "url": SITE + "/", "logo": SITE + "/assets/ari-logo.png", "email": EMAIL,
+         "description": SEO["index.html"][1], "areaServed": {"@type": "State", "name": "Maine"}},
+        {"@type": "WebSite", "name": "Alliance for Responsible Infrastructure", "alternateName": "ARI", "url": SITE + "/",
+         "publisher": {"@id": SITE + "/#organization"}},
+        {"@type": "WebSite", "name": "Stop the CMP Line", "url": "https://www.stopthecmpline.com/",
+         "publisher": {"@id": SITE + "/#organization"}},
+    ],
+})
+SLUGS = []
 
 NAV = [("about.html", "About"), ("what-we-do.html", "What We Do"),
        ("campaigns.html", "Campaigns"), ("resources.html", "Resources"),
@@ -43,7 +81,11 @@ def page(slug, title, body, desc, pills=None):
     robots = '<meta name="robots" content="noindex, nofollow">\n' if PREVIEW else ""
     banner = ('<div class="preview">Preview of the new ariforme.org: not launched yet. '
               'Links are still being checked.</div>\n') if PREVIEW else ""
-    full_title = "Alliance for Responsible Infrastructure" if slug == "index.html" else f"{title} | Alliance for Responsible Infrastructure"
+    full_title, desc = SEO.get(slug, (f"{title} | Alliance for Responsible Infrastructure", desc))
+    full_title, desc = escape(full_title), escape(desc)
+    address = f"{SITE}/" if slug == "index.html" else f"{SITE}/{slug}"
+    SLUGS.append(address)
+    jsonld = f'<script type="application/ld+json">{JSONLD}</script>\n' if slug == "index.html" else ""
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,7 +93,17 @@ def page(slug, title, body, desc, pills=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-{robots}<link rel="icon" href="assets/favicon.png">
+{robots}<link rel="canonical" href="{address}">
+<meta property="og:site_name" content="Alliance for Responsible Infrastructure">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{address}">
+<meta property="og:image" content="{SITE}/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{jsonld}<link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -690,6 +742,10 @@ page("photo-credits.html", "Photo credits", f"""
   <ul>{credits}</ul>
 </div></section>""", "Credits and licenses for photos on ariforme.org.")
 
+(OUT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<url><loc>{u}</loc></url>\n" for u in SLUGS if "photo-credits" not in u) + "</urlset>\n")
+(OUT / "robots.txt").write_text("User-agent: *\n" + ("Disallow: /\n" if PREVIEW else f"Allow: /\nSitemap: {SITE}/sitemap.xml\n"))
 (OUT / ".nojekyll").write_text("")
 (OUT / "CNAME").write_text("ariforme.org\n")  # custom domain for GitHub Pages
 print("built:", sorted(p.name for p in OUT.glob("*.html")))
