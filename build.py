@@ -10,6 +10,7 @@ PREVIEW = True adds a "preview" banner and keeps search engines out. It has been
 since launch (Dec 28, 2026).
 """
 import base64
+import hashlib
 import math
 import json
 from html import escape
@@ -64,6 +65,11 @@ NAV = [("about.html", "About"), ("what-we-do.html", "What We Do"),
        ("contact.html", "Contact")]
 
 
+def asset_version(name):
+    """Changes whenever the file changes, so browsers never pair a new page with an old saved copy."""
+    return hashlib.sha256((OUT / "assets" / name).read_bytes()).hexdigest()[:8]
+
+
 def signup(dark=False):
     return f"""<form class="signup" novalidate>
   <input type="email" name="email" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required>
@@ -109,7 +115,7 @@ def page(slug, title, body, desc, pills=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={asset_version("site.css")}">
 </head>
 <body>
 {banner}<header class="site-header">
@@ -159,7 +165,7 @@ def page(slug, title, body, desc, pills=None):
     <p class="fine">&copy; <span id="year">2026</span> Alliance for Responsible Infrastructure &middot; Greater Portland, Maine &middot; <a href="photo-credits.html">Photo credits</a></p>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={asset_version("site.js")}"></script>
 </body>
 </html>
 """
