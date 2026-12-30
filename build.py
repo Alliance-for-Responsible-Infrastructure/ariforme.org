@@ -393,8 +393,10 @@ about = f"""
   <div class="wrap narrow">
     <h2>How we work</h2>
     <p><strong>Facts from the public record.</strong> Our figures come from public sources, usually the utility's own filings, or from our own analysis of public data. We cite our sources and label our estimates.</p>
-    <p><strong>Through the public process.</strong> In the CMP case before the Maine Public Utilities Commission, the parties are the Landowner Intervenors, residents whose property and neighborhoods the line would affect. ARI coordinates their work. We also work with town councils and legislators, and we help residents file their own public comments.</p>
-    <p><strong>Volunteers first.</strong> ARI is run by neighbors who give their evenings and weekends. If you'd like to help, <a href="work-with-us.html#volunteer">get in touch</a>.</p>
+    <p><strong>Through the public process.</strong> In the CMP case before the Maine Public Utilities Commission, the parties are the Landowner Intervenors, residents whose property and neighborhoods the line would affect. ARI coordinates their work.</p>
+    <p><strong>In Augusta.</strong> We work with lawmakers to explore solutions for community protections, stronger review, and market incentives that reward savings.</p>
+    <p><strong>In our communities.</strong> We work with residents, municipal leadership, community groups, and other nonprofits to explain what's proposed and help residents take part in decisions.</p>
+    <p><strong>Volunteers first.</strong> ARI is run by neighbors pitching in whatever volunteer hours they can. If you'd like to help, <a href="work-with-us.html#volunteer">get in touch</a>.</p>
   </div>
 </section>
 """
